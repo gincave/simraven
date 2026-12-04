@@ -2166,7 +2166,7 @@ function renderDash(){
   });
   el("d-donut").innerHTML = '<svg viewBox="0 0 120 120">'+
     '<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--surface-3)" stroke-width="15"/>'+arcs+'</svg>'+
-    '<div class="cap"><b>'+(top?top.w.toFixed(0):0)+'%</b><span>'+esc(topLabel)+'</span></div>';
+    '<div class="cap"><b>'+(top?top.w.toFixed(0):0)+'%</b></div>';
   el("d-mixlist").innerHTML = list.join("");
 
   el("d-cash").textContent = money(st.cash);
