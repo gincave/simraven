@@ -4,6 +4,7 @@
   <url><loc>https://simraven.com/about</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://simraven.com/app</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://simraven.com/calculators</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://simraven.com/patterns</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://simraven.com/practice</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://simraven.com/privacy</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
@@ -13,6 +14,119 @@
   <url><loc>https://simraven.com/calculators/portfolio-diversification</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://simraven.com/calculators/position-size</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://simraven.com/calculators/risk-reward</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/active-investing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/after-hours-trading</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/altcoin</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/ask</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/asset</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/asset-allocation</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/balance-sheet</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/bear-market</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/benchmark</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/beta</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/bid</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/bitcoin</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/blockchain</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/blue-chip</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/bond</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/bond-etf</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/book-value</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/breakout</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/broker</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/bull-market</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/call-option</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/candlestick</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/capital-gain</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/capital-loss</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/cash-flow</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/commodity</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/compound-interest</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/consolidation</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/correction</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/correlation</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/cost-basis</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/cryptocurrency</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/diversification</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/dividend</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/dividend-payout-ratio</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/dividend-reinvestment</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/dollar-cost-averaging</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/drawdown</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/earnings</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/earnings-season</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/eps</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/etf</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/exchange</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/expense-ratio</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/float</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/fomo</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/fundamental-analysis</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/golden-cross</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/growth-stock</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/guidance</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/hedge</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/hodl</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/index-fund</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/ipo</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/leverage</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/limit-order</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/liquidity</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/long</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/loss-aversion</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/macd</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/margin</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/margin-call</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/market-</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/market-capitalization</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/market-hours</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/market-maker</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/market-order</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/momentum</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/moving-average</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/mutual-fund</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/nav</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/p-e-ratio</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/paper-trading</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/passive-investing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/portfolio</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/position-sizing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/preferred-stock</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/premium</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/pullback</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/put-option</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/rally</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/rebalancing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/reit</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/resistance</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/return</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/revenue</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/risk</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/risk-management</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/risk-reward-ratio</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/risk-tolerance</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/rsi</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/security</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/share</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/sharpe-ratio</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/short-selling</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/short-squeeze</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/slippage</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/spread</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/stablecoin</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/stock</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/stop-loss</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/strike-price</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/support</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/take-profit</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/technical-analysis</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/ticker-symbol</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/time-horizon</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/total-return</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/trend</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/value-stock</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/volatility</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/volume</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simraven.com/glossary/yield</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://simraven.com/patterns/ascending-triangle</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://simraven.com/patterns/bear-flag</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://simraven.com/patterns/bull-flag</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
