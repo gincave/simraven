@@ -1647,12 +1647,18 @@ function behaviour(){
   const wins = closed.filter(function(c){ return c.win; });
   const losses = closed.filter(function(c){ return !c.win; });
   const recent = st.trades.filter(function(t){ return Date.now()-t.ts < 90*DAY; }).length;
-  const span = Math.min(90, Math.max(1, dIdx()-st.startDay));
+  const age = Math.max(0, dIdx()-st.startDay);         // account age, in days
+  const span = Math.min(90, age);
+  // Never annualise from less than a month: keep at least one month in the
+  // denominator so a few trades in the first days can't read as "90 a month".
+  const months = Math.max(1, span/30);
   return {
     closed: closed.length,
     holdWin: wins.length ? mean(wins.map(function(c){return c.days;})) : null,
     holdLoss: losses.length ? mean(losses.map(function(c){return c.days;})) : null,
-    perMonth: recent/(span/30),
+    perMonth: recent/months,
+    perMonthReady: age >= 21,          // enough history to call it a pace
+    days: age,
     buyRun: buyRuns.length >= 3 ? mean(buyRuns) : null,
     lossSellRun: lossSellRuns.length >= 3 ? mean(lossSellRuns) : null,
     notes: st.trades.filter(function(t){ return t.note && t.note.length > 3; }).length
@@ -1806,7 +1812,7 @@ function findings(a){
     why:"Selling after the fall rather than on a changed view converts a paper loss into a booked one at the worst point of the information cycle." });
 
   // trade frequency
-  if (a.b.perMonth >= 12) out.push({ lv:"watch", t:"That is a lot of trading",
+  if (a.b.perMonthReady && a.b.perMonth >= 12) out.push({ lv:"watch", t:"That is a lot of trading",
     p:"About <b>"+a.b.perMonth.toFixed(0)+" trades a month</b>. SimRaven fills for free; a real broker would not.",
     why:"At a realistic 0.1% round-trip cost, "+a.b.perMonth.toFixed(0)+" trades a month is roughly "+(a.b.perMonth*12*0.1).toFixed(1)+"% of turnover cost a year before you are right about anything." });
 
@@ -2412,7 +2418,9 @@ function renderCoach(){
   el("c-top").textContent = a.n ? (a.topW*100).toFixed(0)+"%" : "-";
   el("c-topn").textContent = a.n ? a.sorted[0].sym+" · top 3: "+(a.top3W*100).toFixed(0)+"%" : "-";
   el("c-freq").textContent = st.trades.length ? a.b.perMonth.toFixed(1) : "0";
-  el("c-freqn").textContent = st.trades.length ? st.trades.length+" trades total" : "no trades yet";
+  el("c-freqn").textContent = !st.trades.length ? "no trades yet"
+    : a.b.perMonthReady ? st.trades.length+" trades total"
+    : st.trades.length+" so far · early days";
 
   const f = findings(a);
   const icons = { ok:"✓", note:"·", watch:"!", high:"!" };
