@@ -2536,8 +2536,28 @@ function cacheAge(){
   return d === 0 ? "earlier today" : d === 1 ? "yesterday" : d+" days ago";
 }
 /* Market state drives an honest live badge: Yahoo equity quotes lag ~15 min,
-   and outside regular hours the "price" is just the last trade. SPY is the proxy. */
-function mktState(){ const q = Px.q && Px.q.SPY; return (q && q.state) ? q.state : null; }
+   and outside regular hours the "price" is just the last trade. Yahoo's chart
+   meta omits marketState, so derive it from the US market clock (New York).
+   Holidays read as open - a minor, acceptable miss for a practice app. */
+function usMarketState(){
+  try{
+    const parts = new Intl.DateTimeFormat("en-US",{ timeZone:"America/New_York",
+      weekday:"short", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
+    const g = function(t){ const p = parts.find(function(x){ return x.type===t; }); return p?p.value:""; };
+    const wd = g("weekday");
+    if (wd==="Sat" || wd==="Sun") return "CLOSED";
+    let hh = +g("hour"); if (hh===24) hh = 0;
+    const mins = hh*60 + (+g("minute"));
+    if (mins >= 570 && mins < 960)  return "REGULAR"; // 9:30-16:00
+    if (mins >= 240 && mins < 570)  return "PRE";     // 4:00-9:30
+    if (mins >= 960 && mins < 1200) return "POST";    // 16:00-20:00
+    return "CLOSED";
+  }catch(e){ return null; }
+}
+function mktState(){
+  const q = Px.q && Px.q.SPY;
+  return (q && q.state && q.state!=="CRYPTO") ? q.state : usMarketState();
+}
 function liveLabel(){
   switch (mktState()){
     case "REGULAR":  return "Delayed ~15m";
