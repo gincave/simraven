@@ -330,18 +330,4 @@ fs.writeFileSync(path.join(OUT, "chart.js"), CHARTJS + "\n");
 fs.writeFileSync(path.join(OUT, "index.html"), hubPage(rows));
 rows.forEach(function (r) { fs.writeFileSync(path.join(OUT, r.slug + ".html"), instrumentPage(r, rows)); });
 
-// sitemap + robots
-const staticUrls = ["/", "/about", "/terms", "/privacy", "/practice"];
-const urls = staticUrls.concat(rows.map(function (r) { return "/practice/" + r.slug; }));
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(function (u) {
-  const pr = u === "/" ? "1.0" : u.indexOf("/practice/") === 0 ? "0.6" : "0.8";
-  return `  <url><loc>${ORIGIN}${u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`;
-}).join("\n")}
-</urlset>
-`;
-fs.writeFileSync(path.join(PUB, "sitemap.xml"), sitemap);
-fs.writeFileSync(path.join(PUB, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-
-console.log("Generated " + rows.length + " instrument pages + hub + sitemap (" + urls.length + " urls).");
+console.log("Generated " + rows.length + " instrument pages + hub. (Run gen-sitemap.cjs for sitemap.)");

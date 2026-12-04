@@ -1,0 +1,52 @@
+:root{color-scheme:dark;--bg:#090B0F;--bg-2:#101318;--card:#16181E;--ink:#F5F5F7;--ink-2:#A5A8B0;--ink-3:#787c86;
+--line:#292C32;--line-2:#363a42;--gold:#F5B942;--gold-2:#FFD36A;--gold-ink:#0f0c02;--up:#20C997;--down:#EF5350;
+--head:"Space Grotesk",-apple-system,system-ui,sans-serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gold-2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between}
+header.site img{height:28px;display:block}
+header.site .back{font-family:var(--head);font-size:14px;font-weight:600;color:var(--ink-2)}
+header.site .back:hover{color:var(--ink)}
+.crumb{font-size:12.5px;color:var(--ink-3);font-family:var(--head);font-weight:500;padding:20px 0 0}
+.crumb a{color:var(--ink-3)}.crumb a:hover{color:var(--ink-2)}
+.ph{padding:14px 0 4px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-family:var(--head);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line-2)}
+.tag.cont{color:var(--gold);background:rgba(245,185,66,.05)}
+.tag.rev{color:#c99bf5;background:rgba(201,155,245,.06);border-color:#3a3550}
+.tag.bull{color:var(--up);background:rgba(32,201,151,.06);border-color:#1f4a3f}
+.tag.bear{color:var(--down);background:rgba(239,83,80,.06);border-color:#4a2626}
+.tag.neut{color:var(--ink-2)}
+h1{font-family:var(--head);font-weight:700;letter-spacing:-.03em;font-size:clamp(28px,4.6vw,40px);line-height:1.06;margin:0}
+.sub{margin-top:10px;color:var(--ink-2);font-size:15px}
+.chartcard{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.chartcard svg{width:100%;height:auto;display:block}
+.cbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.rbtn{font-family:var(--head);font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;background:var(--gold);color:var(--gold-ink);border:none;cursor:pointer}
+.rbtn:hover{background:var(--gold-2)}
+.rbtn.off{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.legend{font-size:12.5px;color:var(--ink-3)}.legend b{color:var(--ink-2);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-weight:600;font-size:15px;padding:13px 22px;border-radius:11px;border:1px solid transparent}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}.btn.gold:hover{background:var(--gold-2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+section{padding:24px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-weight:600;font-size:20px;letter-spacing:-.01em;margin:0 0 11px}
+p{margin:0 0 11px;color:var(--ink-2)}p:last-child{margin-bottom:0}
+.rel{display:flex;flex-wrap:wrap;gap:9px}
+.rel a{font-size:13.5px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-family:var(--head)}
+.rel a:hover{border-color:var(--gold);color:var(--ink)}
+footer.site{border-top:1px solid var(--line);padding:28px 0 48px;margin-top:14px}
+footer.site .flinks{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--head);font-size:14px;font-weight:500;margin-bottom:14px}
+footer.site .flinks a{color:var(--ink-2)}footer.site .flinks a:hover{color:var(--ink)}
+footer.site .disc{color:var(--ink-3);font-size:12px;line-height:1.55}
+.hub-hero{padding:46px 0 24px;border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:26px 0 0}
+.pcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;overflow:hidden}
+.pcard:hover{border-color:var(--gold)}
+.pcard svg{width:100%;height:76px;display:block;margin-bottom:10px}
+.pcard .nm{font-family:var(--head);font-weight:700;color:var(--ink);font-size:15px}
+.pcard .mt{font-size:12px;color:var(--ink-3);margin-top:3px}
