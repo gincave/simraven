@@ -2833,6 +2833,7 @@ el("ob-go").onclick = async function(){
   el("app").classList.remove("hide");
   await Px.need(Px.benchSyms(st.bench));
   go("dash");
+  openDeepLink();
 };
 function openReset(){
   el("s-title").innerHTML = "Reset account";
@@ -2918,6 +2919,15 @@ el("theme-btn").onclick = function(){
 };
 
 /* ---------- boot ---------- */
+/* Deep link from the marketing /practice/<ticker> pages: /app?sym=AAPL opens
+   that instrument's ticket once the app is showing. Fires once. */
+let DEEP_SYM = (new URLSearchParams(location.search).get("sym") || "").toUpperCase();
+function openDeepLink(){
+  if (!DEEP_SYM) return;
+  const s = DEEP_SYM; DEEP_SYM = "";
+  if (UNI[s] && typeof openTicket === "function"){ go("trade"); openTicket(s); }
+}
+
 (async function boot(){
   await Px.detect();
   st = load();
@@ -2930,6 +2940,7 @@ el("theme-btn").onclick = function(){
   el("app").classList.remove("hide");
   await Px.need(heldSyms().concat(Px.benchSyms(st.bench)));
   go("dash");
+  openDeepLink();
   setInterval(async function(){
     if (document.hidden) return;
     await Px.need(heldSyms().concat(Px.benchSyms(st.bench)));
@@ -2973,6 +2984,7 @@ el("theme-btn").onclick = function(){
         var appEl = document.getElementById("app"); if (appEl) appEl.classList.remove("hide");
         try { if (typeof Px !== "undefined" && typeof heldSyms === "function") Px.need(heldSyms().concat(Px.benchSyms(st.bench))); } catch(e){}
         if (typeof go === "function") go("dash");
+        if (typeof openDeepLink === "function") openDeepLink();
       } catch(e){}
     }
     function onSignedIn(user){
