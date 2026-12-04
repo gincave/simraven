@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://simraven.com/sitemap.xml
