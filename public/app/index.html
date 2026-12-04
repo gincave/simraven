@@ -583,6 +583,11 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
   </div>
 
   <div class="blk">
+    <div class="blk-h"><h2>Where your P&amp;L comes from</h2></div>
+    <div id="pl-report"></div>
+  </div>
+
+  <div class="blk">
     <div class="blk-h"><h2>Every trade</h2><div class="spacer"></div><span class="badge" id="j-count">0</span></div>
     <div class="list" id="j-list"></div>
   </div>
@@ -1358,6 +1363,66 @@ function record(){
     payoff: (losses.length && wins.length && avgP(losses)!==0) ? Math.abs(avgP(wins)/avgP(losses)) : 0
   };
 }
+/* ---------- P&L report ----------
+   Where the money came from: realised (booked on a sell) + unrealised (open,
+   marked to the live price), per symbol. Realised + unrealised reconciles to
+   equity - startingCash, so the attribution always sums to the headline. */
+function attribution(){
+  const s = snapshot();
+  const realBy = {};
+  st.trades.forEach(function(t){
+    if (t.side === "sell") realBy[t.symbol] = (realBy[t.symbol]||0) + (t.realized||0);
+  });
+  const map = {};
+  const touch = function(sym){
+    if (!map[sym]) map[sym] = { sym:sym, name:(UNI[sym]?UNI[sym].name:sym),
+      cls:clsOf(sym), realized:0, unreal:0, held:false };
+    return map[sym];
+  };
+  s.rows.forEach(function(r){ const m = touch(r.sym); m.unreal += r.pl; m.held = true; });
+  for (const sym in realBy) touch(sym).realized += realBy[sym];
+
+  const rows = Object.keys(map).map(function(k){
+    const m = map[k]; m.total = m.realized + m.unreal; return m;
+  }).filter(function(m){ return Math.abs(m.total) > 0.005; })
+    .sort(function(a,b){ return b.total - a.total; });
+
+  let totalReal = 0; for (const k in realBy) totalReal += realBy[k];
+  const totalUnreal = s.rows.reduce(function(a,r){ return a+r.pl; },0);
+  return { rows:rows, realized:totalReal, unreal:totalUnreal,
+    total:totalReal+totalUnreal, s:s };
+}
+
+/* Plain-language, descriptive only - what the P&L shows, never what to do. */
+function plLearnings(a){
+  const out = [];
+  const winners = a.rows.filter(function(r){ return r.total > 0; });
+  const losers  = a.rows.filter(function(r){ return r.total < 0; });
+  const grossGain = winners.reduce(function(x,r){ return x+r.total; },0);
+
+  if (winners.length && grossGain > 0){
+    const share = winners[0].total/grossGain;
+    if (share >= 0.5)
+      out.push("More than half of your gains ("+(share*100).toFixed(0)+"%) come from one name, <b>"+esc(winners[0].sym)+"</b>. Your result leans heavily on it.");
+    else if (winners.length >= 3)
+      out.push("Your gains are spread across "+winners.length+" holdings - <b>"+esc(winners[0].sym)+"</b> leads, but no single name carries the whole result.");
+  }
+  if (Math.abs(a.total) > 0.005){
+    if (a.unreal > 0 && a.unreal >= Math.abs(a.realized))
+      out.push("Most of your gain is still <b>on paper</b>. It only becomes real when you sell, and it can evaporate before then.");
+    else if (a.realized !== 0 && Math.abs(a.realized) > Math.abs(a.unreal))
+      out.push("Most of your result is <b>booked</b> - it came from trades you have already closed, not open positions.");
+  }
+  const bhv = behaviour();
+  if (bhv.holdWin !== null && bhv.holdLoss !== null && bhv.holdLoss > bhv.holdWin*1.3)
+    out.push("You hold losing trades longer than winning ones ("+bhv.holdLoss.toFixed(0)+" days vs "+bhv.holdWin.toFixed(0)+"). Letting losers run while banking winners early caps the upside.");
+  if (losers.length && Math.abs(losers[losers.length-1].total) > grossGain*0.4 && grossGain > 0){
+    const w = losers[losers.length-1];
+    out.push("<b>"+esc(w.sym)+"</b> is your biggest drag, erasing a meaningful part of what the winners earned.");
+  }
+  return out;
+}
+
 /* ---------- charts ---------- */
 function linePath(vals, x0, x1, y0, y1, lo, hi){
   const n = vals.length;
@@ -2265,9 +2330,70 @@ function renderRail(){
 }
 
 /* ---------- coach ---------- */
+function renderPLReport(){
+  const host = el("pl-report");
+  if (!host) return;
+  if (!st.trades.length){
+    host.innerHTML = '<div class="empty"><b>No P&amp;L yet</b>Make a trade and your gains, your losses and where they come from show up here.</div>';
+    return;
+  }
+  const a = attribution();
+  const bname = (BENCH[st.bench]||BENCH.SPY).short;
+  const total = a.total;
+  const pct0 = st.startingCash>0 ? total/st.startingCash*100 : 0;
+
+  let html = '<div class="grid g2 bare" style="margin:0 0 12px">'+
+    '<div class="stat"><div class="k">Total gain or loss</div><div class="v num '+cls(total)+'">'+signMoney(total)+
+      '</div><div class="s '+cls(pct0)+'">'+pct(pct0,2)+' on '+money(st.startingCash,0)+'</div></div>'+
+    '<div class="stat"><div class="k">Booked / on paper</div>'+
+      '<div class="v num"><span class="'+cls(a.realized)+'">'+signMoney(a.realized)+'</span></div>'+
+      '<div class="s">'+signMoney(a.unreal)+' unrealised</div></div></div>';
+
+  const s = a.s;
+  html += '<p class="hint" style="margin:0 0 14px">Against <b>'+esc(bname)+'</b> you are '+
+    (s.diff>=0 ? 'ahead' : 'behind')+' by <b class="'+cls(s.diff)+'">'+Math.abs(s.diff).toFixed(2)+
+    '%</b> since you started.</p>';
+
+  const rows = a.rows;
+  const maxAbs = rows.reduce(function(m,r){ return Math.max(m, Math.abs(r.total)); }, 0) || 1;
+  const chip = function(sym, c){ return '<span class="mono '+c+'" aria-hidden="true" style="flex:0 0 auto">'+
+    esc(sym.replace("-USD","").slice(0,4))+'</span>'; };
+  const bar = function(r){
+    const w = Math.max(3, Math.abs(r.total)/maxAbs*100);
+    const up = r.total >= 0;
+    const tag = (r.held && Math.abs(r.unreal) > 0.005 && Math.abs(r.realized) <= 0.005) ? "open"
+      : (Math.abs(r.realized) > 0.005 && Math.abs(r.unreal) > 0.005) ? "part open" : "closed";
+    return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0">'+chip(r.sym, r.cls)+
+      '<div style="flex:1 1 auto;min-width:0">'+
+        '<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px">'+
+          '<span style="font-weight:650;color:var(--ink-2)">'+esc(r.sym)+' <span class="mute" style="font-weight:500;font-size:11.5px">'+tag+'</span></span>'+
+          '<span class="num '+cls(r.total)+'" style="font-weight:650">'+signMoney(r.total)+'</span></div>'+
+        '<div style="height:6px;border-radius:4px;background:var(--surface-2);margin-top:5px;overflow:hidden">'+
+          '<i style="display:block;height:100%;width:'+w.toFixed(1)+'%;background:'+(up?'var(--up)':'var(--down)')+'"></i></div>'+
+      '</div></div>';
+  };
+
+  const winners = rows.filter(function(r){ return r.total > 0; }).slice(0,6);
+  const losers  = rows.filter(function(r){ return r.total < 0; })
+    .sort(function(a,b){ return a.total - b.total; }).slice(0,6);
+  const sub = function(t){ return '<div class="blk-h" style="margin:4px 0 0"><h4 style="font-size:12px;'+
+    'text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:650">'+t+'</h4></div>'; };
+
+  if (winners.length) html += sub("Helping") + winners.map(bar).join("");
+  if (losers.length)  html += sub("Hurting") + losers.map(bar).join("");
+
+  const learn = plLearnings(a);
+  if (learn.length)
+    html += '<div class="flag note" style="margin-top:14px"><div class="fi">·</div><div><h4>What it tells you</h4>'+
+      learn.map(function(x){ return '<p style="margin:0 0 6px">'+x+'</p>'; }).join("")+'</div></div>';
+
+  host.innerHTML = html;
+}
+
 function renderCoach(){
   const a = analyse();
   checkBadges(a);
+  renderPLReport();
   const bname = (BENCH[st.bench]||BENCH.SPY).short;
 
   el("c-score").textContent = a.n ? a.score : "-";
@@ -2680,11 +2806,39 @@ el("ob-go").onclick = async function(){
   await Px.need(Px.benchSyms(st.bench));
   go("dash");
 };
-el("m-reset").onclick = function(){
-  if (!confirm("Reset the account? Cash, positions, journal and progress are deleted. This cannot be undone.")) return;
-  localStorage.removeItem(KEY); localStorage.removeItem(OLDKEY);
-  location.reload();
-};
+function openReset(){
+  el("s-title").innerHTML = "Reset account";
+  el("s-body").innerHTML =
+    '<p class="hint" style="margin:0 0 14px;font-size:14px">This clears your cash, positions, journal and progress and starts a fresh practice account. Pick how much virtual cash to begin with. This cannot be undone.</p>'+
+    '<div class="field">'+
+      '<label class="f" for="rs-cash">Starting balance, in virtual dollars</label>'+
+      '<input class="inp num" id="rs-cash" type="text" inputmode="numeric" value="'+esc(st.startingCash.toLocaleString("en-US"))+'">'+
+      '<div class="btnrow" style="margin-top:8px">'+
+        [10000,100000,1000000].map(function(v){ return '<button class="btn sec sm" data-cash="'+v+'" style="flex:1">'+moneyShort(v)+'</button>'; }).join("")+
+      '</div>'+
+    '</div>'+
+    '<button class="btn danger" id="rs-go">Reset and start over</button>'+
+    '<p class="note">Your benchmark ('+esc((BENCH[st.bench]||BENCH.SPY).short)+') stays the same. Everything else is wiped.</p>';
+  const inp = el("rs-cash");
+  inp.addEventListener("input", function(e){
+    const raw = e.target.value.replace(/[^0-9]/g,"").slice(0,9);
+    e.target.value = raw ? (+raw).toLocaleString("en-US") : "";
+  });
+  el("s-body").querySelectorAll("[data-cash]").forEach(function(btn){
+    btn.onclick = function(){ inp.value = (+btn.dataset.cash).toLocaleString("en-US"); };
+  });
+  el("rs-go").onclick = function(){
+    const cash = +(inp.value.replace(/[^0-9]/g,"")) || 0;
+    if (cash < 100){ toast("Pick at least $100"); return; }
+    st = freshState(cash, st.bench);
+    save();
+    sheetOpen(false);
+    go("dash");
+    toast("New account - "+money(cash,0)+" to start");
+  };
+  sheetOpen(true);
+}
+el("m-reset").onclick = openReset;
 el("m-export").onclick = function(){
   const blob = new Blob([JSON.stringify(st,null,2)], {type:"application/json"});
   const a = document.createElement("a");
