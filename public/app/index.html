@@ -2758,10 +2758,11 @@ el("theme-btn").onclick = function(){
       try {
         localStorage.setItem(KEYSTATE, JSON.stringify(state));
         if (typeof load === "function") { st = load(); }
-        var appEl = document.getElementById("app");
-        if (appEl && !appEl.classList.contains("hide") && typeof go === "function") {
-          go(typeof view !== "undefined" ? view : "dash");
-        }
+        // returning user with a synced portfolio: leave onboarding, show the app
+        var ob = document.getElementById("v-onboard"); if (ob) ob.classList.add("hide");
+        var appEl = document.getElementById("app"); if (appEl) appEl.classList.remove("hide");
+        try { if (typeof Px !== "undefined" && typeof heldSyms === "function") Px.need(heldSyms().concat(Px.benchSyms(st.bench))); } catch(e){}
+        if (typeof go === "function") go("dash");
       } catch(e){}
     }
     function onSignedIn(user){
