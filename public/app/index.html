@@ -91,6 +91,18 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--p
 #feed-badge.part::before{background:var(--warn)}
 button.badge{cursor:pointer}
 #theme-btn{display:none}
+#acct-btn{display:none;overflow:hidden}
+#acct-btn img{width:100%;height:100%;object-fit:cover}
+#acct-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.auth-on #acct-btn{display:grid}
+.auth-pop{position:fixed;top:58px;right:14px;z-index:90;width:262px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.auth-pop .g-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:10px;border-radius:10px;background:#fff;color:#1a1a1a;font-weight:600;font-family:var(--display);font-size:14px}
+.auth-or{text-align:center;color:var(--ink-3);font-size:12px;margin:11px 0;position:relative}
+.auth-pop input{width:100%;padding:10px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--ink);margin-bottom:8px;font-size:14px}
+.auth-pop .btn-link{width:100%;padding:9px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-family:var(--display);font-size:14px}
+.auth-pop .btn-link.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.auth-msg{font-size:12.5px;color:var(--accent-2);margin:9px 0 0}
+.auth-fine{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin:11px 0 0}
 .iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);
   background:var(--surface-3)}
 .iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -444,8 +456,25 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
     <button class="iconbtn" id="theme-btn" aria-label="Switch between light and dark">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor" stroke="none"/></svg>
     </button>
+    <button class="iconbtn" id="acct-btn" aria-label="Account"></button>
   </div>
 </header>
+<div id="auth-pop" class="auth-pop" hidden>
+  <div data-guest>
+    <button class="g-btn" id="auth-google"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 01-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.4 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 010-4.6v-3H1.8a12 12 0 000 10.6l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.4l3.8 3c.9-2.7 3.4-4.6 6.4-4.6z"/></svg>Continue with Google</button>
+    <div class="auth-or">or</div>
+    <form id="auth-ml" autocomplete="on">
+      <input id="auth-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+      <button class="btn-link" type="submit">Email me a sign-in link</button>
+    </form>
+    <p id="auth-msg" class="auth-msg"></p>
+    <p class="auth-fine">Sign in to save your portfolio and sync it across devices.</p>
+  </div>
+  <div data-signed hidden>
+    <p id="auth-who" class="auth-fine" style="margin:0 0 10px"></p>
+    <button class="btn-link ghost" id="auth-out">Sign out</button>
+  </div>
+</div>
 
 <div class="shell">
 <nav class="tabs" role="tablist">
@@ -1195,7 +1224,7 @@ function freshState(cash, bench){
     badges: {}                // badge id -> first-earned timestamp
   };
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} if (window.__cloudPush) window.__cloudPush(); }
 function load(){
   try{
     let raw = localStorage.getItem(KEY);
@@ -2696,6 +2725,96 @@ el("theme-btn").onclick = function(){
     await Px.need(heldSyms().concat(Px.benchSyms(st.bench)));
     if (view==="dash" || view==="trade" || view==="coach") render();
   }, 45000);
+})();
+</script>
+
+<!-- ===== Accounts & sync (Supabase). Paste your project URL + anon key to switch it on. ===== -->
+<script>window.SUPA = { url: "", anon: "" };</script>
+<script>
+(function(){
+  var C = window.SUPA || {};
+  if (!C.url || !C.anon) return;            // not configured -> nothing loads, app stays pure guest
+  var s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  s.onload = function(){ initAuth(C); };
+  document.head.appendChild(s);
+
+  function initAuth(C){
+    if (!window.supabase) return;
+    document.body.classList.add("auth-on");
+    var sb = window.supabase.createClient(C.url, C.anon);
+    var KEYSTATE = "dryrun.v2", pushT = null, me = null;
+    var btn = document.getElementById("acct-btn"), pop = document.getElementById("auth-pop");
+
+    function localState(){ try { return JSON.parse(localStorage.getItem(KEYSTATE)); } catch(e){ return null; } }
+    function pushNow(){
+      if (!me) return; var st2 = localState(); if (!st2) return;
+      sb.from("portfolios").upsert({ user_id: me.id, state: st2, updated_at: new Date().toISOString() })
+        .then(function(){}, function(){});
+    }
+    window.__cloudPush = function(){ clearTimeout(pushT); pushT = setTimeout(pushNow, 1200); };
+
+    function applyRemote(state){
+      try {
+        localStorage.setItem(KEYSTATE, JSON.stringify(state));
+        if (typeof load === "function") { st = load(); }
+        var appEl = document.getElementById("app");
+        if (appEl && !appEl.classList.contains("hide") && typeof go === "function") {
+          go(typeof view !== "undefined" ? view : "dash");
+        }
+      } catch(e){}
+    }
+    function onSignedIn(user){
+      me = user; renderAcct();
+      sb.from("portfolios").select("state").eq("user_id", user.id).maybeSingle().then(function(res){
+        if (res.data && res.data.state) applyRemote(res.data.state);   // returning user -> pull cloud
+        else pushNow();                                                // first time -> claim local portfolio
+      }, function(){});
+    }
+    function onSignedOut(){ me = null; renderAcct(); }
+
+    function renderAcct(){
+      if (!btn) return;
+      if (me){
+        var av = me.user_metadata && me.user_metadata.avatar_url;
+        btn.innerHTML = av ? '<img src="'+av+'" alt="" referrerpolicy="no-referrer">'
+          : '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0"/></svg>';
+        btn.title = me.email || "Account";
+        var who = document.getElementById("auth-who"); if (who) who.textContent = "Signed in as " + (me.email || "your account");
+      } else {
+        btn.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0"/></svg>';
+        btn.title = "Sign in";
+      }
+    }
+    if (btn) btn.onclick = function(e){
+      e.stopPropagation();
+      pop.querySelector("[data-signed]").hidden = !me;
+      pop.querySelector("[data-guest]").hidden = !!me;
+      pop.hidden = !pop.hidden;
+    };
+    document.addEventListener("click", function(e){
+      if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== btn) pop.hidden = true;
+    });
+    var g = document.getElementById("auth-google");
+    if (g) g.onclick = function(){ sb.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + "/app/" } }); };
+    var ml = document.getElementById("auth-ml");
+    if (ml) ml.onsubmit = function(e){
+      e.preventDefault();
+      var email = (document.getElementById("auth-email").value || "").trim(); if (!email) return;
+      var msg = document.getElementById("auth-msg"); msg.textContent = "Sending...";
+      sb.auth.signInWithOtp({ email: email, options:{ emailRedirectTo: location.origin + "/app/" } })
+        .then(function(res){ msg.textContent = res.error ? res.error.message : "Check your email for the sign-in link."; });
+    };
+    var out = document.getElementById("auth-out");
+    if (out) out.onclick = function(){ sb.auth.signOut(); pop.hidden = true; };
+
+    sb.auth.onAuthStateChange(function(_evt, session){
+      if (session && session.user) onSignedIn(session.user); else onSignedOut();
+    });
+    sb.auth.getSession().then(function(res){
+      if (res.data.session) onSignedIn(res.data.session.user); else renderAcct();
+    });
+  }
 })();
 </script>
 </body>
