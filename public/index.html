@@ -111,7 +111,7 @@ h1.big .em{display:block;font-style:normal;font-family:inherit;font-weight:inher
   .hero .wrap{display:block}
   .hero-copy{flex:none;max-width:none}
   .hero-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;margin-top:20px;border-radius:14px;overflow:hidden;-webkit-mask:none;mask:none}
-  .hero-bg img{height:auto;object-fit:contain}
+  .hero-bg img{height:auto;object-fit:contain;aspect-ratio:auto}
   .hero-bg::after{background:linear-gradient(180deg,transparent 60%,#090B0F)}
 }
 @media(max-width:480px){
@@ -280,7 +280,10 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:48px 0 52px}
     </div>
     <p class="micro">Real markets &middot; Virtual money &middot; A game, not advice</p>
     </div>
-    <div class="hero-bg"><img src="/hero.webp" alt="SimRaven: a golden raven beside a laptop showing a virtual trading portfolio, over smokey gold mountains" width="1882" height="836" fetchpriority="high"></div>
+    <div class="hero-bg"><picture>
+      <source media="(max-width:760px)" srcset="/images/brand/hero-mobile.webp" width="1000" height="1094">
+      <img src="/hero.webp" alt="SimRaven: a golden raven beside a laptop showing a virtual trading portfolio, over smokey gold mountains" width="1882" height="836" fetchpriority="high">
+    </picture></div>
   </div>
 </section>
 
