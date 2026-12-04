@@ -99,8 +99,9 @@ header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 8
 .pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-size:13px;font-weight:600;color:var(--gold);
   border:1px solid var(--line-2);background:rgba(245,185,66,.05);padding:7px 13px;border-radius:999px;margin-bottom:20px}
 .pill svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-h1.big{font-size:clamp(40px,6vw,66px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
-h1.big .em{display:block}
+h1.big{font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1.04}
+h1.big .hl1{display:block;white-space:nowrap}
+h1.big .em{display:block;font-style:normal;font-family:inherit;font-weight:inherit;letter-spacing:inherit;color:var(--gold)}
 .hero-copy p.lede{margin:20px 0 28px;font-size:clamp(15.5px,2vw,18px);color:var(--ink-2);max-width:34ch}
 .hero-copy p.lede b{color:var(--ink);font-weight:600}
 .cta{display:flex;gap:11px;flex-wrap:wrap}
@@ -271,7 +272,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:48px 0 52px}
   <div class="wrap">
     <div class="hero-copy">
     <span class="pill"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Virtual Trading Simulator</span>
-    <h1 class="big">Master Simulated <span class="em">Trading</span></h1>
+    <h1 class="big"><span class="hl1">Master Simulated</span><span class="em">Trading</span></h1>
     <p class="lede">Practice trading, learn real strategies, and build your skills with virtual money <b>- no real-money risk.</b></p>
     <div class="cta">
       <a class="btn gold" href="/app"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Start Sim Trading</a>
