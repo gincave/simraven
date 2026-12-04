@@ -3134,5 +3134,44 @@ function openDeepLink(){
   }
 })();
 </script>
+
+<script>
+/* Keep sessions and data around longer: request persistent storage (helps
+   Chrome/Firefox/Android resist eviction) and nudge mobile users to add
+   SimRaven to the home screen, where storage isn't subject to Safari's 7-day
+   wipe. Dismissible, shown once. */
+(function(){
+  try{ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); }catch(e){}
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (standalone) return;
+  var DISMISS = 'simraven.a2hs.dismissed';
+  try{ if (localStorage.getItem(DISMISS)) return; }catch(e){}
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) && !window.MSStream;
+  var isAndroid = /Android/.test(ua);
+  if (!isIOS && !isAndroid) return;
+  var deferred = null, shown = false;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; show(); });
+  if (isIOS) setTimeout(show, 2000);
+  function show(){
+    if (shown) return; shown = true;
+    var host = document.getElementById('v-dash'); if (!host) return;
+    var bar = document.createElement('div');
+    bar.id = 'a2hs';
+    bar.style.cssText = 'display:flex;align-items:center;gap:10px;background:var(--surface-2,#17191E);border:1px solid var(--line-2,#363a42);border-radius:14px;padding:13px 14px;margin:0 0 14px';
+    var txt = isIOS
+      ? 'Add SimRaven to your home screen so your portfolio stays put. Tap <b>Share</b>, then <b>Add to Home Screen</b>.'
+      : 'Install SimRaven so your portfolio stays put and it opens like an app.';
+    bar.innerHTML = '<div style="flex:1;font-size:13px;color:var(--ink-2,#A5A8B0);line-height:1.45">'+txt+'</div>'+
+      (isAndroid ? '<button id="a2hs-go" style="flex:none;font-family:var(--head);font-weight:600;font-size:13px;background:var(--gold,#F5B942);color:#0f0c02;border:none;border-radius:9px;padding:9px 13px;cursor:pointer">Install</button>' : '')+
+      '<button id="a2hs-x" aria-label="Dismiss" style="flex:none;background:none;border:none;color:var(--ink-3,#787c86);font-size:21px;line-height:1;cursor:pointer;padding:2px 4px">×</button>';
+    host.insertBefore(bar, host.firstChild);
+    var x = document.getElementById('a2hs-x');
+    if (x) x.onclick = function(){ bar.remove(); try{ localStorage.setItem(DISMISS,'1'); }catch(e){} };
+    var go = document.getElementById('a2hs-go');
+    if (go) go.onclick = function(){ if (deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; bar.remove(); try{ localStorage.setItem(DISMISS,'1'); }catch(e){} }); } };
+  }
+})();
+</script>
 </body>
 </html>
