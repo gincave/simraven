@@ -2729,7 +2729,7 @@ el("theme-btn").onclick = function(){
 </script>
 
 <!-- ===== Accounts & sync (Supabase). Paste your project URL + anon key to switch it on. ===== -->
-<script>window.SUPA = { url: "https://xeyywmaowegcqddhxzlr.supabase.co", anon: "sb_publishable_VSX-rp-aGi7Q7QKmHWFzmg_0R3qPk7P" };</script>
+<script>window.SUPA = { url: "https://xeyywmaowegcqddhxzlr.supabase.co", anon: "sb_publishable_VSX-rp-aGi7Q7QKmHWFzmg_0R3qPk7P", google: false };</script>
 <script>
 (function(){
   var C = window.SUPA || {};
@@ -2796,6 +2796,7 @@ el("theme-btn").onclick = function(){
       if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== btn) pop.hidden = true;
     });
     var g = document.getElementById("auth-google");
+    if (!C.google){ if (g) g.style.display = "none"; var orEl = document.querySelector(".auth-pop .auth-or"); if (orEl) orEl.style.display = "none"; }
     if (g) g.onclick = function(){ sb.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + "/app/" } }); };
     var ml = document.getElementById("auth-ml");
     if (ml) ml.onsubmit = function(e){
