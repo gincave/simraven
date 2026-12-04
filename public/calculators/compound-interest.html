@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator - With Monthly Contributions | SimRaven</title>
+<meta name="description" content="Free compound interest calculator with monthly contributions. See how an initial amount plus regular investing grows over time, split into contributions and growth.">
+<link rel="canonical" href="https://simraven.com/calculators/compound-interest">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compound Interest Calculator - With Monthly Contributions | SimRaven">
+<meta property="og:description" content="Free compound interest calculator with monthly contributions. See how an initial amount plus regular investing grows over time, split into contributions and growth.">
+<meta property="og:url" content="https://simraven.com/calculators/compound-interest">
+<meta property="og:image" content="https://simraven.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090B0F">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/calculators/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound interest calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://simraven.com/calculators/compound-interest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://simraven.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://simraven.com/calculators"},{"@type":"ListItem","position":3,"name":"Compound interest calculator","item":"https://simraven.com/calculators/compound-interest"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a href="/" aria-label="SimRaven home"><img src="/images/brand/simraven-logo.webp" alt="SimRaven"></a>
+<a class="back" href="/calculators">All calculators</a>
+</div></header>
+<div class="wrap">
+  <div class="crumb"><a href="/">Home</a> › <a href="/calculators">Calculators</a> › Compound interest calculator</div>
+  <div class="ch">
+    <div class="kick">Free calculator</div>
+    <h1>Compound interest calculator</h1>
+    <p class="lead">See how a starting amount plus steady monthly investing compounds over the years - and how much of the result is growth rather than your own money.</p>
+  </div>
+  <div class="calc"><div class="grid2">
+<div class="field"><label for="init">Initial amount</label><div class="in"><span class="pre">$</span><input id="init" type="number" value="1000" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="mon">Monthly contribution</label><div class="in"><span class="pre">$</span><input id="mon" type="number" value="200" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="rate">Annual return</label><div class="in"><input id="rate" type="number" value="7" step="0.1" inputmode="decimal"><span class="pre">%</span></div></div>
+<div class="field"><label for="years">Years</label><div class="in"><input id="years" type="number" value="20" min="1" max="60" inputmode="numeric"></div></div>
+</div>
+<div class="hero-out"><div class="k">Future value</div><div class="v gold" id="o-fv">—</div><div class="s" id="o-sub"></div></div>
+<div class="out" style="margin-top:12px">
+<div class="stat"><div class="k">You put in</div><div class="v" id="o-contrib">—</div></div>
+<div class="stat"><div class="k">Growth earned</div><div class="v up" id="o-growth">—</div></div>
+</div>
+<div class="chart" id="chart"></div></div>
+  <div class="cta">
+    <a class="btn gold" href="/app">Practice in the simulator →</a>
+    <a class="btn ghost" href="/calculators">More calculators</a>
+  </div>
+</div>
+<div class="wrap">
+  <section><h2>How it works</h2><p>Each month your balance earns a slice of the annual return, then your contribution is added, then the whole larger balance earns again next month. That loop - earning returns on your returns - is compounding, and it does most of its work in the final years.</p></section>
+  <section><h2>Why time beats timing</h2><p>Notice how the "growth earned" figure overtakes "you put in" the longer you leave it. The single biggest lever is years, not the size of any one contribution. Starting earlier with less usually beats starting later with more.</p></section>
+  <section><h2>A note on the return</h2><p>The annual return is an assumption, applied evenly. Real markets don't move in a straight line - they rise and fall, sometimes for years. Use the calculator for intuition, then practice riding the ups and downs in the simulator.</p></section>
+  <section><h2>More calculators</h2><div class="rel"><a href="/calculators/position-size">Position size calculator</a><a href="/calculators/risk-reward">Risk/reward ratio calculator</a><a href="/calculators/investment-return">What would it be worth today?</a><a href="/calculators/portfolio-diversification">Portfolio diversification calculator</a></div></section>
+</div>
+<footer class="site"><div class="wrap">
+<div class="flinks"><a href="/">Home</a><a href="/calculators">Calculators</a><a href="/patterns">Chart patterns</a><a href="/practice">Practice by ticker</a><a href="/about">About</a></div>
+<p class="disc"><strong>Educational tools only.</strong> These calculators are for learning and illustration, not financial advice or a recommendation. Figures are estimates and assume simplified inputs. SimRaven is a simulator - practice with virtual money, never real capital, on a calculator's output alone.</p>
+</div></footer>
+<script>function money(v){return "$"+Math.round(isFinite(v)?v:0).toLocaleString("en-US");}
+function g(id){return parseFloat(document.getElementById(id).value)||0;}
+function calc(){var P=g("init"),m=g("mon"),r=g("rate")/100/12,Y=Math.max(1,Math.min(60,g("years")||1)),N=Math.round(Y*12);
+var bal=P,series=[P],contrib=P;
+for(var i=1;i<=N;i++){bal=bal*(1+r)+m;contrib+=m;series.push(bal);}
+var growth=bal-contrib;
+document.getElementById("o-fv").textContent=money(bal);
+document.getElementById("o-sub").textContent="after "+Y+" year"+(Y>1?"s":"")+" at "+g("rate")+"% a year";
+document.getElementById("o-contrib").textContent=money(contrib);
+document.getElementById("o-growth").textContent=money(growth);
+// chart
+var n=series.length,lo=Math.min.apply(null,series),hi=Math.max.apply(null,series),W=600,H=150,P2=8;
+var d="";for(var k=0;k<n;k++){var x=k/(n-1)*W,y=H-P2-(series[k]-lo)/((hi-lo)||1)*(H-2*P2);d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}
+document.getElementById("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B942" stop-opacity=".18"/><stop offset="1" stop-color="#F5B942" stop-opacity="0"/></linearGradient></defs><path d="'+d+'L'+W+' '+H+'L0 '+H+'Z" fill="url(#cg)"/><path d="'+d+'" fill="none" stroke="#F5B942" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';}
+document.querySelectorAll(".calc input").forEach(function(i){i.addEventListener("input",calc);});calc();</script>
+</body>
+</html>

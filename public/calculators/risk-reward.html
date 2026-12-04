@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk/Reward Ratio Calculator - R Multiple &amp; Breakeven Win Rate | SimRaven</title>
+<meta name="description" content="Free risk/reward calculator. Enter entry, stop and target to get the R:R ratio, risk and reward per share, and the win rate you'd need just to break even.">
+<link rel="canonical" href="https://simraven.com/calculators/risk-reward">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Risk/Reward Ratio Calculator - R Multiple &amp; Breakeven Win Rate | SimRaven">
+<meta property="og:description" content="Free risk/reward calculator. Enter entry, stop and target to get the R:R ratio, risk and reward per share, and the win rate you'd need just to break even.">
+<meta property="og:url" content="https://simraven.com/calculators/risk-reward">
+<meta property="og:image" content="https://simraven.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090B0F">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/calculators/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Risk/reward ratio calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://simraven.com/calculators/risk-reward","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://simraven.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://simraven.com/calculators"},{"@type":"ListItem","position":3,"name":"Risk/reward ratio calculator","item":"https://simraven.com/calculators/risk-reward"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a href="/" aria-label="SimRaven home"><img src="/images/brand/simraven-logo.webp" alt="SimRaven"></a>
+<a class="back" href="/calculators">All calculators</a>
+</div></header>
+<div class="wrap">
+  <div class="crumb"><a href="/">Home</a> › <a href="/calculators">Calculators</a> › Risk/reward ratio calculator</div>
+  <div class="ch">
+    <div class="kick">Free calculator</div>
+    <h1>Risk/reward ratio calculator</h1>
+    <p class="lead">See the reward you're playing for against the risk you're taking - and the win rate that ratio demands just to break even.</p>
+  </div>
+  <div class="calc"><div class="grid2">
+<div class="field"><label for="entry">Entry price</label><div class="in"><span class="pre">$</span><input id="entry" type="number" value="100" min="0" step="any" inputmode="decimal"></div></div>
+<div class="field"><label for="stop">Stop-loss price</label><div class="in"><span class="pre">$</span><input id="stop" type="number" value="95" min="0" step="any" inputmode="decimal"></div></div>
+</div>
+<div class="field"><label for="target">Target price</label><div class="in"><span class="pre">$</span><input id="target" type="number" value="115" min="0" step="any" inputmode="decimal"></div></div>
+<div class="barlab"><span style="color:var(--down)">Risk</span><span style="color:var(--up)">Reward</span></div>
+<div class="bar"><i id="b-risk" style="background:var(--down)"></i><i id="b-reward" style="background:var(--up)"></i></div>
+<div class="out">
+<div class="stat"><div class="k">Risk / reward</div><div class="v gold" id="o-rr">—</div></div>
+<div class="stat"><div class="k">Breakeven win rate</div><div class="v" id="o-be">—</div></div>
+<div class="stat"><div class="k">Risk per share</div><div class="v down" id="o-risk">—</div></div>
+<div class="stat"><div class="k">Reward per share</div><div class="v up" id="o-reward">—</div></div>
+</div></div>
+  <div class="cta">
+    <a class="btn gold" href="/app">Practice in the simulator →</a>
+    <a class="btn ghost" href="/calculators">More calculators</a>
+  </div>
+</div>
+<div class="wrap">
+  <section><h2>How it works</h2><p>Risk per share is the distance from your entry to your stop; reward per share is the distance from your entry to your target. The risk/reward ratio is reward divided by risk - a 3:1 setup risks $1 to make $3.</p></section>
+  <section><h2>The breakeven win rate</h2><p>A ratio alone doesn't tell you if a strategy is profitable - your win rate does the other half. The breakeven win rate is the share of trades you must win just to come out even: risk ÷ (risk + reward). At 3:1 you only need to win 25% of the time; at 1:1 you need 50%. That is why traders chase asymmetric setups.</p></section>
+  <section><h2>A worked example</h2><p>Enter at $100, stop at $95 (risk $5), target $115 (reward $15). That is a 3:1 ratio, with a breakeven win rate of 25%. Win just one in four of those trades and you don't lose money.</p></section>
+  <section><h2>More calculators</h2><div class="rel"><a href="/calculators/position-size">Position size calculator</a><a href="/calculators/compound-interest">Compound interest calculator</a><a href="/calculators/investment-return">What would it be worth today?</a><a href="/calculators/portfolio-diversification">Portfolio diversification calculator</a></div></section>
+</div>
+<footer class="site"><div class="wrap">
+<div class="flinks"><a href="/">Home</a><a href="/calculators">Calculators</a><a href="/patterns">Chart patterns</a><a href="/practice">Practice by ticker</a><a href="/about">About</a></div>
+<p class="disc"><strong>Educational tools only.</strong> These calculators are for learning and illustration, not financial advice or a recommendation. Figures are estimates and assume simplified inputs. SimRaven is a simulator - practice with virtual money, never real capital, on a calculator's output alone.</p>
+</div></footer>
+<script>function money(v,d){d=d==null?2:d;return "$"+(isFinite(v)?v:0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function g(id){return parseFloat(document.getElementById(id).value)||0;}
+function calc(){var e=g("entry"),s=g("stop"),t=g("target");
+var risk=Math.abs(e-s),reward=Math.abs(t-e),rr=risk>0?reward/risk:0;
+var be=(risk+reward)>0?risk/(risk+reward)*100:0;
+document.getElementById("o-rr").textContent=rr>0?rr.toFixed(2)+" : 1":"—";
+document.getElementById("o-be").textContent=be>0?be.toFixed(1)+"%":"—";
+document.getElementById("o-risk").textContent=money(risk,risk&&risk<1?4:2);
+document.getElementById("o-reward").textContent=money(reward,reward&&reward<1?4:2);
+var tot=risk+reward||1;document.getElementById("b-risk").style.width=(risk/tot*100)+"%";document.getElementById("b-reward").style.width=(reward/tot*100)+"%";}
+document.querySelectorAll(".calc input").forEach(function(i){i.addEventListener("input",calc);});calc();</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Diversification Calculator - Concentration &amp; Weights | SimRaven</title>
+<meta name="description" content="Free portfolio diversification calculator. Add your holdings to see each position's weight, your largest position, and a concentration score that flags over-exposure.">
+<link rel="canonical" href="https://simraven.com/calculators/portfolio-diversification">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio Diversification Calculator - Concentration &amp; Weights | SimRaven">
+<meta property="og:description" content="Free portfolio diversification calculator. Add your holdings to see each position's weight, your largest position, and a concentration score that flags over-exposure.">
+<meta property="og:url" content="https://simraven.com/calculators/portfolio-diversification">
+<meta property="og:image" content="https://simraven.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090B0F">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/calculators/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Portfolio diversification calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://simraven.com/calculators/portfolio-diversification","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://simraven.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://simraven.com/calculators"},{"@type":"ListItem","position":3,"name":"Portfolio diversification calculator","item":"https://simraven.com/calculators/portfolio-diversification"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a href="/" aria-label="SimRaven home"><img src="/images/brand/simraven-logo.webp" alt="SimRaven"></a>
+<a class="back" href="/calculators">All calculators</a>
+</div></header>
+<div class="wrap">
+  <div class="crumb"><a href="/">Home</a> › <a href="/calculators">Calculators</a> › Portfolio diversification calculator</div>
+  <div class="ch">
+    <div class="kick">Free calculator</div>
+    <h1>Portfolio diversification calculator</h1>
+    <p class="lead">Add your holdings to see how your money is really split - each position's weight, your biggest bet, and whether you're more concentrated than you think.</p>
+  </div>
+  <div class="calc"><div class="rows" id="rows">
+<div class="r"><div class="in"><input class="nm" placeholder="Holding (e.g. AAPL)" value="AAPL"></div><div class="in"><span class="pre">$</span><input class="am" type="number" value="4000" min="0" inputmode="decimal"></div><button class="x" aria-label="remove">×</button></div>
+<div class="r"><div class="in"><input class="nm" placeholder="Holding" value="VOO"></div><div class="in"><span class="pre">$</span><input class="am" type="number" value="3000" min="0" inputmode="decimal"></div><button class="x" aria-label="remove">×</button></div>
+<div class="r"><div class="in"><input class="nm" placeholder="Holding" value="BTC-USD"></div><div class="in"><span class="pre">$</span><input class="am" type="number" value="3000" min="0" inputmode="decimal"></div><button class="x" aria-label="remove">×</button></div>
+</div>
+<button class="addrow" id="add">+ Add holding</button>
+<div class="barlab" style="margin-top:16px"><span>Allocation</span><span id="o-total"></span></div>
+<div class="bar" id="bar"></div>
+<div class="out" style="margin-top:12px">
+<div class="stat"><div class="k">Largest position</div><div class="v gold" id="o-top">—</div></div>
+<div class="stat"><div class="k">Diversification</div><div class="v" id="o-div">—</div></div>
+</div></div>
+  <div class="cta">
+    <a class="btn gold" href="/app">Practice in the simulator →</a>
+    <a class="btn ghost" href="/calculators">More calculators</a>
+  </div>
+</div>
+<div class="wrap">
+  <section><h2>How it works</h2><p>The calculator turns your dollar amounts into weights - each holding as a share of the total. The concentration score behind the "diversification" label is a Herfindahl index: the sum of each weight squared. One holding at 100% scores 1.0; ten equal holdings score 0.1. The lower the score, the more evenly your risk is spread.</p></section>
+  <section><h2>Why concentration matters</h2><p>Diversification is the one thing in investing that genuinely lowers risk without necessarily lowering return. A portfolio that is 60% one stock rises and falls on that single company. Seeing your largest position as a percentage - rather than a dollar figure - is often a surprise.</p></section>
+  <section><h2>A caveat on overlap</h2><p>True diversification is about independent bets, not just row count. Five tech stocks, or an S&P 500 fund plus its biggest holdings, move together and aren't as spread as they look. This tool measures weights; judging real overlap is the next layer.</p></section>
+  <section><h2>More calculators</h2><div class="rel"><a href="/calculators/position-size">Position size calculator</a><a href="/calculators/risk-reward">Risk/reward ratio calculator</a><a href="/calculators/compound-interest">Compound interest calculator</a><a href="/calculators/investment-return">What would it be worth today?</a></div></section>
+</div>
+<footer class="site"><div class="wrap">
+<div class="flinks"><a href="/">Home</a><a href="/calculators">Calculators</a><a href="/patterns">Chart patterns</a><a href="/practice">Practice by ticker</a><a href="/about">About</a></div>
+<p class="disc"><strong>Educational tools only.</strong> These calculators are for learning and illustration, not financial advice or a recommendation. Figures are estimates and assume simplified inputs. SimRaven is a simulator - practice with virtual money, never real capital, on a calculator's output alone.</p>
+</div></footer>
+<script>var COLORS=["#F5B942","#20C997","#5B9BF5","#C99BF5","#EF5350","#FF9F43","#54D6C4","#9BA3B4","#E06C9A","#7DD36A"];
+function money(v){return "$"+Math.round(isFinite(v)?v:0).toLocaleString("en-US");}
+function rowsData(){return [].map.call(document.querySelectorAll("#rows .r"),function(r){return {nm:(r.querySelector(".nm").value||"?").toUpperCase(),am:parseFloat(r.querySelector(".am").value)||0};});}
+function calc(){var d=rowsData().filter(function(x){return x.am>0;});var total=d.reduce(function(a,x){return a+x.am;},0);
+document.getElementById("o-total").textContent=money(total);
+var bar=document.getElementById("bar");
+if(!total){bar.innerHTML="";document.getElementById("o-top").textContent="—";document.getElementById("o-div").textContent="—";return;}
+d.sort(function(a,b){return b.am-a.am;});
+bar.innerHTML=d.map(function(x,i){return '<i title="'+x.nm+'" style="width:'+(x.am/total*100)+'%;background:'+COLORS[i%COLORS.length]+'"></i>';}).join("");
+var top=d[0];document.getElementById("o-top").textContent=top.nm+" "+(top.am/total*100).toFixed(0)+"%";
+var hhi=d.reduce(function(a,x){var w=x.am/total;return a+w*w;},0);
+var label=hhi<0.18?"Well spread":hhi<0.30?"Moderately concentrated":"Highly concentrated";
+var el=document.getElementById("o-div");el.textContent=label;el.className="v "+(hhi<0.18?"up":hhi<0.30?"gold":"down");}
+function wire(){document.querySelectorAll("#rows input").forEach(function(i){i.oninput=calc;});
+document.querySelectorAll("#rows .x").forEach(function(b){b.onclick=function(){if(document.querySelectorAll("#rows .r").length>1){b.closest(".r").remove();calc();}};});}
+document.getElementById("add").onclick=function(){var r=document.createElement("div");r.className="r";
+r.innerHTML='<div class="in"><input class="nm" placeholder="Holding"></div><div class="in"><span class="pre">$</span><input class="am" type="number" min="0" inputmode="decimal"></div><button class="x" aria-label="remove">×</button>';
+document.getElementById("rows").appendChild(r);wire();r.querySelector(".nm").focus();};
+wire();calc();</script>
+</body>
+</html>

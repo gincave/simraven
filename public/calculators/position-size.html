@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Size Calculator - Risk-Based Share Sizing | SimRaven</title>
+<meta name="description" content="Free position size calculator. Enter your account size, risk per trade, entry and stop - get the exact number of shares to trade so one loss never costs more than you planned.">
+<link rel="canonical" href="https://simraven.com/calculators/position-size">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Position Size Calculator - Risk-Based Share Sizing | SimRaven">
+<meta property="og:description" content="Free position size calculator. Enter your account size, risk per trade, entry and stop - get the exact number of shares to trade so one loss never costs more than you planned.">
+<meta property="og:url" content="https://simraven.com/calculators/position-size">
+<meta property="og:image" content="https://simraven.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090B0F">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/calculators/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Position size calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://simraven.com/calculators/position-size","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://simraven.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://simraven.com/calculators"},{"@type":"ListItem","position":3,"name":"Position size calculator","item":"https://simraven.com/calculators/position-size"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a href="/" aria-label="SimRaven home"><img src="/images/brand/simraven-logo.webp" alt="SimRaven"></a>
+<a class="back" href="/calculators">All calculators</a>
+</div></header>
+<div class="wrap">
+  <div class="crumb"><a href="/">Home</a> › <a href="/calculators">Calculators</a> › Position size calculator</div>
+  <div class="ch">
+    <div class="kick">Free calculator</div>
+    <h1>Position size calculator</h1>
+    <p class="lead">Work out how many shares to buy so a single losing trade only ever costs the amount you decided to risk. The core of real risk management.</p>
+  </div>
+  <div class="calc"><div class="grid2">
+<div class="field"><label for="acct">Account size</label><div class="in"><span class="pre">$</span><input id="acct" type="number" value="10000" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="risk">Risk per trade</label><div class="in"><input id="risk" type="number" value="1" min="0" step="0.1" inputmode="decimal"><span class="pre">%</span></div></div>
+<div class="field"><label for="entry">Entry price</label><div class="in"><span class="pre">$</span><input id="entry" type="number" value="100" min="0" step="any" inputmode="decimal"></div></div>
+<div class="field"><label for="stop">Stop-loss price</label><div class="in"><span class="pre">$</span><input id="stop" type="number" value="95" min="0" step="any" inputmode="decimal"></div></div>
+</div>
+<div class="out">
+<div class="stat"><div class="k">Position size</div><div class="v gold" id="o-shares">—</div></div>
+<div class="stat"><div class="k">Position value</div><div class="v" id="o-val">—</div></div>
+<div class="stat"><div class="k">Amount at risk</div><div class="v down" id="o-risk">—</div></div>
+<div class="stat"><div class="k">Risk per share</div><div class="v" id="o-rps">—</div></div>
+</div></div>
+  <div class="cta">
+    <a class="btn gold" href="/app">Practice in the simulator →</a>
+    <a class="btn ghost" href="/calculators">More calculators</a>
+  </div>
+</div>
+<div class="wrap">
+  <section><h2>How it works</h2><p>The rule behind position sizing is simple: decide the most you are willing to lose on a trade <em>before</em> you take it, then size the trade so hitting your stop costs exactly that. Amount at risk is your account multiplied by your risk percentage. Divide that by the distance between your entry and your stop (the risk per share), and you get the number of shares.</p></section>
+  <section><h2>Why 1-2% per trade</h2><p>Risking a small slice per trade is what keeps a losing streak survivable. At 1% per trade, ten losses in a row costs about 10% of the account; at 10% per trade, the same streak nearly wipes it out. The position size here is the bridge between a risk rule and an actual order.</p></section>
+  <section><h2>A worked example</h2><p>A $10,000 account risking 1% ($100), buying at $100 with a stop at $95, has $5 of risk per share. $100 ÷ $5 = 20 shares, a $2,000 position. If the stop hits, the loss is about $100 - exactly the plan.</p></section>
+  <section><h2>More calculators</h2><div class="rel"><a href="/calculators/risk-reward">Risk/reward ratio calculator</a><a href="/calculators/compound-interest">Compound interest calculator</a><a href="/calculators/investment-return">What would it be worth today?</a><a href="/calculators/portfolio-diversification">Portfolio diversification calculator</a></div></section>
+</div>
+<footer class="site"><div class="wrap">
+<div class="flinks"><a href="/">Home</a><a href="/calculators">Calculators</a><a href="/patterns">Chart patterns</a><a href="/practice">Practice by ticker</a><a href="/about">About</a></div>
+<p class="disc"><strong>Educational tools only.</strong> These calculators are for learning and illustration, not financial advice or a recommendation. Figures are estimates and assume simplified inputs. SimRaven is a simulator - practice with virtual money, never real capital, on a calculator's output alone.</p>
+</div></footer>
+<script>function money(v,d){d=d==null?2:d;return "$"+(isFinite(v)?v:0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function g(id){return parseFloat(document.getElementById(id).value)||0;}
+function calc(){var a=g("acct"),r=g("risk"),e=g("entry"),s=g("stop");
+var ra=a*r/100,rps=Math.abs(e-s),sh=rps>0?Math.floor(ra/rps):0,val=sh*e;
+document.getElementById("o-shares").textContent=sh.toLocaleString("en-US")+(sh===1?" share":" shares");
+document.getElementById("o-val").textContent=money(val);
+document.getElementById("o-risk").textContent=money(ra);
+document.getElementById("o-rps").textContent=money(rps,rps&&rps<1?4:2);}
+document.querySelectorAll(".calc input").forEach(function(i){i.addEventListener("input",calc);});calc();</script>
+</body>
+</html>

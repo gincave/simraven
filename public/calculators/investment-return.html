@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investment Return Calculator - What Would $X Be Worth Today? | SimRaven</title>
+<meta name="description" content="See what an investment in any stock, ETF or crypto would be worth today using real historical prices. Enter an amount and a ticker to get the value, total return and annual growth.">
+<link rel="canonical" href="https://simraven.com/calculators/investment-return">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Investment Return Calculator - What Would $X Be Worth Today? | SimRaven">
+<meta property="og:description" content="See what an investment in any stock, ETF or crypto would be worth today using real historical prices. Enter an amount and a ticker to get the value, total return and annual growth.">
+<meta property="og:url" content="https://simraven.com/calculators/investment-return">
+<meta property="og:image" content="https://simraven.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090B0F">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/calculators/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"What would it be worth today?","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://simraven.com/calculators/investment-return","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://simraven.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://simraven.com/calculators"},{"@type":"ListItem","position":3,"name":"What would it be worth today?","item":"https://simraven.com/calculators/investment-return"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a href="/" aria-label="SimRaven home"><img src="/images/brand/simraven-logo.webp" alt="SimRaven"></a>
+<a class="back" href="/calculators">All calculators</a>
+</div></header>
+<div class="wrap">
+  <div class="crumb"><a href="/">Home</a> › <a href="/calculators">Calculators</a> › What would it be worth today?</div>
+  <div class="ch">
+    <div class="kick">Free calculator</div>
+    <h1>What would it be worth today?</h1>
+    <p class="lead">Enter an amount and a ticker to see what that investment would be worth now, using real historical prices. Total return and annual growth included.</p>
+  </div>
+  <div class="calc"><div class="grid2">
+<div class="field"><label for="amt">Amount invested</label><div class="in"><span class="pre">$</span><input id="amt" type="number" value="10000" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="sym">Ticker</label><div class="in"><input id="sym" list="syms" value="AAPL" autocomplete="off" spellcheck="false" placeholder="e.g. AAPL"></div></div>
+</div>
+<div class="field"><label for="range">How long ago</label><div class="in"><select id="range"><option value="1y">1 year ago</option><option value="3y" selected>3 years ago</option><option value="5y">5 years ago</option><option value="max">As far back as we have</option></select></div></div>
+<button class="btn gold" id="go" style="width:100%">Calculate</button>
+<div class="hero-out" style="margin-top:14px"><div class="k">Worth today</div><div class="v gold" id="o-now">—</div><div class="s" id="o-sub">Pick a ticker and press Calculate.</div></div>
+<div class="out" style="margin-top:12px">
+<div class="stat"><div class="k">Total return</div><div class="v" id="o-ret">—</div></div>
+<div class="stat"><div class="k">Per year (CAGR)</div><div class="v" id="o-cagr">—</div></div>
+</div>
+<div class="chart" id="chart"></div>
+<p class="note" id="note">Uses real historical closing prices from the SimRaven data feed. Past performance is not a prediction. Dividends are not included.</p>
+<datalist id="syms"><option value="SPY">S&amp;P 500 ETF</option><option value="VOO">Vanguard S&amp;P 500 ETF</option><option value="VTI">Vanguard Total US Market</option><option value="QQQ">Invesco Nasdaq 100</option><option value="IWM">Russell 2000 Small Cap</option><option value="DIA">Dow Jones Industrial ETF</option><option value="VXUS">Vanguard Total International</option><option value="EFA">MSCI Developed Markets</option><option value="EEM">MSCI Emerging Markets</option><option value="VEA">Vanguard Developed Markets</option><option value="SCHD">Schwab US Dividend Equity</option><option value="VYM">Vanguard High Dividend Yield</option><option value="VNQ">Vanguard Real Estate</option><option value="GLD">SPDR Gold Shares</option><option value="SLV">iShares Silver Trust</option><option value="SMH">VanEck Semiconductor</option><option value="XLK">Technology Select Sector</option><option value="XLF">Financial Select Sector</option><option value="XLE">Energy Select Sector</option><option value="XLV">Health Care Select Sector</option><option value="XLY">Consumer Discretionary Sector</option><option value="XLP">Consumer Staples Sector</option><option value="XLI">Industrial Select Sector</option><option value="ARKK">ARK Innovation ETF</option><option value="IBIT">iShares Bitcoin Trust</option><option value="BND">Vanguard Total Bond Market</option><option value="AGG">iShares Core US Aggregate Bond</option><option value="BNDX">Vanguard Total International Bond</option><option value="TLT">iShares 20+ Year Treasury</option><option value="IEF">iShares 7-10 Year Treasury</option><option value="SHY">iShares 1-3 Year Treasury</option><option value="VGSH">Vanguard Short-Term Treasury</option><option value="LQD">iShares Investment Grade Corporate</option><option value="VCIT">Vanguard Intermediate Corporate</option><option value="HYG">iShares High Yield Corporate</option><option value="TIP">iShares TIPS Bond</option><option value="MUB">iShares National Muni Bond</option><option value="VFIAX">Vanguard 500 Index Admiral</option><option value="VTSAX">Vanguard Total Stock Market Admiral</option><option value="VTIAX">Vanguard Total International Admiral</option><option value="VBTLX">Vanguard Total Bond Market Admiral</option><option value="FXAIX">Fidelity 500 Index</option><option value="FZROX">Fidelity ZERO Total Market</option><option value="SWPPX">Schwab S&amp;P 500 Index</option><option value="VFIFX">Vanguard Target Retirement 2050</option><option value="VTTSX">Vanguard Target Retirement 2060</option><option value="VWELX">Vanguard Wellington</option><option value="VGSLX">Vanguard Real Estate Admiral</option><option value="FCNTX">Fidelity Contrafund</option><option value="FBGRX">Fidelity Blue Chip Growth</option><option value="PRGFX">T. Rowe Price Growth Stock</option><option value="BTC-USD">Bitcoin</option><option value="ETH-USD">Ethereum</option><option value="SOL-USD">Solana</option><option value="XRP-USD">XRP</option><option value="ADA-USD">Cardano</option><option value="DOGE-USD">Dogecoin</option><option value="AVAX-USD">Avalanche</option><option value="LINK-USD">Chainlink</option><option value="DOT-USD">Polkadot</option><option value="LTC-USD">Litecoin</option><option value="BCH-USD">Bitcoin Cash</option><option value="AAPL">Apple</option><option value="MSFT">Microsoft</option><option value="NVDA">NVIDIA</option><option value="GOOGL">Alphabet</option><option value="AMZN">Amazon</option><option value="META">Meta Platforms</option><option value="TSLA">Tesla</option><option value="AVGO">Broadcom</option><option value="ORCL">Oracle</option><option value="CRM">Salesforce</option><option value="ADBE">Adobe</option><option value="AMD">Advanced Micro Devices</option><option value="INTC">Intel</option><option value="MU">Micron Technology</option><option value="QCOM">Qualcomm</option><option value="TXN">Texas Instruments</option><option value="AMAT">Applied Materials</option><option value="CSCO">Cisco Systems</option><option value="IBM">IBM</option><option value="NOW">ServiceNow</option><option value="INTU">Intuit</option><option value="ACN">Accenture</option><option value="DELL">Dell Technologies</option><option value="PLTR">Palantir</option><option value="SNOW">Snowflake</option><option value="SHOP">Shopify</option><option value="UBER">Uber Technologies</option><option value="ABNB">Airbnb</option><option value="DASH">DoorDash</option><option value="RBLX">Roblox</option><option value="COIN">Coinbase Global</option><option value="HOOD">Robinhood Markets</option><option value="SOFI">SoFi Technologies</option><option value="PYPL">PayPal Holdings</option><option value="BRK-B">Berkshire Hathaway B</option><option value="JPM">JPMorgan Chase</option><option value="BAC">Bank of America</option><option value="WFC">Wells Fargo</option><option value="C">Citigroup</option><option value="GS">Goldman Sachs</option><option value="MS">Morgan Stanley</option><option value="SCHW">Charles Schwab</option><option value="BLK">BlackRock</option><option value="SPGI">S&amp;P Global</option><option value="V">Visa</option><option value="MA">Mastercard</option><option value="AXP">American Express</option><option value="LLY">Eli Lilly</option><option value="UNH">UnitedHealth Group</option><option value="JNJ">Johnson &amp; Johnson</option><option value="ABBV">AbbVie</option><option value="MRK">Merck</option><option value="PFE">Pfizer</option><option value="TMO">Thermo Fisher Scientific</option><option value="ABT">Abbott Laboratories</option><option value="AMGN">Amgen</option><option value="ISRG">Intuitive Surgical</option><option value="MDT">Medtronic</option><option value="XOM">Exxon Mobil</option><option value="CVX">Chevron</option><option value="WMT">Walmart</option><option value="COST">Costco Wholesale</option><option value="HD">Home Depot</option><option value="LOW">Lowe's</option><option value="TGT">Target</option><option value="PG">Procter &amp; Gamble</option><option value="KO">Coca-Cola</option><option value="PEP">PepsiCo</option><option value="PM">Philip Morris International</option><option value="MCD">McDonald's</option><option value="SBUX">Starbucks</option><option value="NKE">Nike</option><option value="DIS">Walt Disney</option><option value="NFLX">Netflix</option><option value="GE">GE Aerospace</option><option value="CAT">Caterpillar</option><option value="BA">Boeing</option><option value="HON">Honeywell International</option><option value="ADP">Automatic Data Processing</option><option value="LIN">Linde</option><option value="VZ">Verizon Communications</option><option value="T">AT&amp;T</option><option value="F">Ford Motor</option><option value="GM">General Motors</option><option value="RIVN">Rivian Automotive</option><option value="LCID">Lucid Group</option><option value="NIO">NIO</option></datalist></div>
+  <div class="cta">
+    <a class="btn gold" href="/app">Practice in the simulator →</a>
+    <a class="btn ghost" href="/calculators">More calculators</a>
+  </div>
+</div>
+<div class="wrap">
+  <section><h2>How it works</h2><p>The calculator pulls the real historical closing price for your ticker from the SimRaven data feed, compares the price then with the price now, and applies that same ratio to your amount. Total return is the raw percentage change; CAGR is the smoothed annual growth rate that would get you there.</p></section>
+  <section><h2>What it leaves out</h2><p>This is a single lump sum with no dividends, fees or taxes, and it assumes you bought at one moment and never touched it. Real returns are messier. The lesson it teaches well is how much the entry date and the holding period matter - the same stock can look brilliant or brutal depending on when you started.</p></section>
+  <section><h2>Past performance is not a prediction</h2><p>A big historical number says nothing about the future. Use this to build intuition, not expectations - then practice buying and holding (and selling) in the simulator, where you can feel the drawdowns a single end-to-end number hides.</p></section>
+  <section><h2>More calculators</h2><div class="rel"><a href="/calculators/position-size">Position size calculator</a><a href="/calculators/risk-reward">Risk/reward ratio calculator</a><a href="/calculators/compound-interest">Compound interest calculator</a><a href="/calculators/portfolio-diversification">Portfolio diversification calculator</a></div></section>
+</div>
+<footer class="site"><div class="wrap">
+<div class="flinks"><a href="/">Home</a><a href="/calculators">Calculators</a><a href="/patterns">Chart patterns</a><a href="/practice">Practice by ticker</a><a href="/about">About</a></div>
+<p class="disc"><strong>Educational tools only.</strong> These calculators are for learning and illustration, not financial advice or a recommendation. Figures are estimates and assume simplified inputs. SimRaven is a simulator - practice with virtual money, never real capital, on a calculator's output alone.</p>
+</div></footer>
+<script>function money(v){return "$"+Math.round(isFinite(v)?v:0).toLocaleString("en-US");}
+var VALID={};["SPY","VOO","VTI","QQQ","IWM","DIA","VXUS","EFA","EEM","VEA","SCHD","VYM","VNQ","GLD","SLV","SMH","XLK","XLF","XLE","XLV","XLY","XLP","XLI","ARKK","IBIT","BND","AGG","BNDX","TLT","IEF","SHY","VGSH","LQD","VCIT","HYG","TIP","MUB","VFIAX","VTSAX","VTIAX","VBTLX","FXAIX","FZROX","SWPPX","VFIFX","VTTSX","VWELX","VGSLX","FCNTX","FBGRX","PRGFX","BTC-USD","ETH-USD","SOL-USD","XRP-USD","ADA-USD","DOGE-USD","AVAX-USD","LINK-USD","DOT-USD","LTC-USD","BCH-USD","AAPL","MSFT","NVDA","GOOGL","AMZN","META","TSLA","AVGO","ORCL","CRM","ADBE","AMD","INTC","MU","QCOM","TXN","AMAT","CSCO","IBM","NOW","INTU","ACN","DELL","PLTR","SNOW","SHOP","UBER","ABNB","DASH","RBLX","COIN","HOOD","SOFI","PYPL","BRK-B","JPM","BAC","WFC","C","GS","MS","SCHW","BLK","SPGI","V","MA","AXP","LLY","UNH","JNJ","ABBV","MRK","PFE","TMO","ABT","AMGN","ISRG","MDT","XOM","CVX","WMT","COST","HD","LOW","TGT","PG","KO","PEP","PM","MCD","SBUX","NKE","DIS","NFLX","GE","CAT","BA","HON","ADP","LIN","VZ","T","F","GM","RIVN","LCID","NIO"].forEach(function(s){VALID[s]=1;});
+function draw(c){var n=c.length,lo=Math.min.apply(null,c),hi=Math.max.apply(null,c),W=600,H=150,P=8,up=c[n-1]>=c[0];
+var d="";for(var k=0;k<n;k++){var x=k/(n-1)*W,y=H-P-(c[k]-lo)/((hi-lo)||1)*(H-2*P);d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}
+var col=up?"#20C997":"#EF5350";
+document.getElementById("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';}
+function run(){var amt=parseFloat(document.getElementById("amt").value)||0;
+var sym=(document.getElementById("sym").value||"").toUpperCase().trim();var range=document.getElementById("range").value;
+var sub=document.getElementById("o-sub");
+if(!VALID[sym]){sub.textContent="Unknown ticker - pick one from the list.";return;}
+sub.textContent="Loading real prices for "+sym+"…";
+fetch("/api/history?symbol="+encodeURIComponent(sym)+"&range="+range).then(function(r){return r.ok?r.json():null;}).then(function(j){
+if(!j||!j.c||j.c.length<2){sub.textContent="No price history available for "+sym+" over that period.";return;}
+var c=j.c,t=j.t,start=c[0],end=c[c.length-1],val=amt*end/start,ret=(end/start-1)*100;
+var yrs=(t[t.length-1]-t[0])/(365.25*86400),cagr=yrs>0?(Math.pow(end/start,1/yrs)-1)*100:0;
+document.getElementById("o-now").textContent=money(val);
+sub.textContent=money(amt)+" in "+sym+", "+(range==="max"?"from "+new Date(t[0]*1000).getFullYear():range.replace("y"," year")+(range[0]!=="1"?"s":"")+" ago")+", "+(ret>=0?"grew to":"fell to")+" "+money(val)+".";
+var re=document.getElementById("o-ret");re.textContent=(ret>=0?"+":"")+ret.toFixed(1)+"%";re.className="v "+(ret>=0?"up":"down");
+var ce=document.getElementById("o-cagr");ce.textContent=(cagr>=0?"+":"")+cagr.toFixed(1)+"%";ce.className="v "+(cagr>=0?"up":"down");
+draw(c);}).catch(function(){sub.textContent="Could not load prices right now - try again.";});}
+document.getElementById("go").addEventListener("click",run);
+document.getElementById("sym").addEventListener("keydown",function(e){if(e.key==="Enter")run();});
+run();</script>
+</body>
+</html>
