@@ -19,7 +19,40 @@ function json(body, status, ttl) {
   });
 }
 
+// Crypto trades 24/7; Yahoo's "previousClose" is the prior UTC day, not a
+// rolling 24h window, so its daily % is wrong. Coinbase Exchange gives a true
+// rolling-24h open. Symbols ending -USD (BTC-USD, ETH-USD, ...) map straight to
+// Coinbase product ids.
+async function coinbaseStats(symbol) {
+  const url = "https://api.exchange.coinbase.com/products/" +
+              encodeURIComponent(symbol) + "/stats";
+  const r = await fetch(url, {
+    headers: { "user-agent": UA, accept: "application/json" },
+    cf: { cacheTtl: 45, cacheEverything: true }
+  });
+  if (!r.ok) return null;
+  const j = await r.json();
+  const last = parseFloat(j && j.last);
+  const open = parseFloat(j && j.open);
+  if (!isFinite(last) || last <= 0) return null;
+  return {
+    price: last,
+    prev: isFinite(open) && open > 0 ? open : last,
+    name: symbol.replace(/-USD$/, ""),
+    currency: "USD",
+    state: "CRYPTO",
+    t: Math.floor(Date.now() / 1000),
+    kind: "crypto"
+  };
+}
+
 async function oneQuote(symbol) {
+  if (/-USD$/.test(symbol)) {
+    const cb = await coinbaseStats(symbol);
+    if (cb) return cb;
+    // Coinbase unreachable -> fall through to Yahoo (daily-close prev).
+  }
+
   const url = "https://query1.finance.yahoo.com/v8/finance/chart/" +
               encodeURIComponent(symbol) + "?range=5d&interval=1d";
   const r = await fetch(url, {
@@ -46,7 +79,10 @@ async function oneQuote(symbol) {
     prev: typeof prev === "number" ? prev : m.regularMarketPrice,
     name: m.longName || m.shortName || symbol,
     currency: m.currency || "USD",
-    state: m.marketState || null
+    state: m.marketState || null,
+    // Quote freshness: for funds this is the NAV valuation time (daily),
+    // for stocks/ETFs the last regular-market trade time. Client labels it.
+    t: typeof m.regularMarketTime === "number" ? m.regularMarketTime : null
   };
 }
 

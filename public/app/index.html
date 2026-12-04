@@ -1458,9 +1458,12 @@ function sparkSvg(sym, days){
   const arr = [];
   for (let d=Math.max(s.start, end-days); d<=end; d++) arr.push(Px.closeOn(sym,d));
   if (arr.length<2) return "";
+  const q = Px.quote(sym);
+  if (q && q.price > 0) arr[arr.length-1] = q.price;   // end on the live price, like the detail chart
   let lo=Infinity, hi=-Infinity;
   arr.forEach(function(v){ if(v<lo)lo=v; if(v>hi)hi=v; });
-  const up = arr[arr.length-1] >= arr[0];
+  // Colour matches the daily % shown beside it, so the number and the line never disagree.
+  const up = (q && q.prev > 0) ? (q.price >= q.prev) : (arr[arr.length-1] >= arr[0]);
   const d = linePath(arr, 1, 53, 3, 21, lo, hi);
   return '<svg class="spark" viewBox="0 0 54 24" aria-hidden="true"><path d="'+d+'" fill="none" stroke="'+
     (up?"var(--up)":"var(--down)")+'" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round"/></svg>';
@@ -2376,7 +2379,7 @@ function renderMore(){
   el("m-opened").textContent = new Date(st.createdAt).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"});
   el("m-start").textContent = money(st.startingCash,0);
   el("m-bench").textContent = (BENCH[st.bench]||BENCH.SPY).short;
-  el("m-feed").textContent = Px.mode==="live" ? "Live, all assets"
+  el("m-feed").textContent = Px.mode==="live" ? "Real (equities ~15m delayed)"
     : Px.mode==="cached" ? "Last known ("+cacheAge()+")"
     : Px.mode==="crypto" ? "Live crypto only" : "Simulated";
   el("m-feednote").innerHTML = feedNote();
@@ -2385,9 +2388,12 @@ function renderMore(){
 
 function render(){
   const bd = el("feed-badge");
-  bd.textContent = Px.mode==="live" ? "Live prices"
+  bd.textContent = Px.mode==="live" ? liveLabel()
     : Px.mode==="cached" ? "Last known"
     : Px.mode==="crypto" ? "Crypto live" : "Simulated";
+  bd.title = Px.mode==="live"
+    ? "Stocks, ETFs and funds are delayed ~15 min; crypto is real-time from Coinbase."
+    : "";
   bd.className = "badge"+(Px.mode==="live" ? " live"
     : (Px.mode==="cached" || Px.mode==="crypto") ? " part" : "");
   if (view==="dash") renderDash();
@@ -2403,9 +2409,28 @@ function cacheAge(){
   const d = Math.max(0, Math.round((Date.now()-Px.cacheTs)/DAY));
   return d === 0 ? "earlier today" : d === 1 ? "yesterday" : d+" days ago";
 }
+/* Market state drives an honest live badge: Yahoo equity quotes lag ~15 min,
+   and outside regular hours the "price" is just the last trade. SPY is the proxy. */
+function mktState(){ const q = Px.q && Px.q.SPY; return (q && q.state) ? q.state : null; }
+function liveLabel(){
+  switch (mktState()){
+    case "REGULAR":  return "Delayed ~15m";
+    case "PRE": case "PREPRE":   return "Pre-market";
+    case "POST": case "POSTPOST": return "After hours";
+    case "CLOSED":   return "Market closed";
+    default:         return "Real prices";
+  }
+}
+/* NAV valuation date for a mutual fund quote (worker returns q.t in epoch seconds). */
+function navAsOf(q){
+  if (!q || !q.t) return "";
+  const d = new Date(q.t*1000);
+  if (isNaN(d)) return "";
+  return " (as of "+d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+")";
+}
 function feedNote(){
   if (Px.mode === "live")
-    return "Connected. Every price in the app is real market data from the deployed quote function, possibly delayed.";
+    return "Connected. Stocks, ETFs and bond ETFs are real market data delayed about 15 minutes; mutual funds price once a day at NAV; crypto is real-time from Coinbase.";
   if (Px.mode === "cached")
     return "The backend is unreachable, so the app is using the <b>last real prices it saw</b>, taken "+
       cacheAge()+", and moving them with simulated day-to-day changes. Crypto is live from Coinbase. "+
@@ -2477,7 +2502,7 @@ function paintTicket(){
 
   const unitWord = (u.cls==="crypto" || u.cls==="fund") ? "Units" : "Shares";
   let classNote = "";
-  if (u.cls === "fund") classNote = "Mutual fund · prices once a day at "+gt("nav")+", so there is no intraday price to trade against.";
+  if (u.cls === "fund") classNote = "Mutual fund · prices once a day at "+gt("nav")+navAsOf(q)+", so there is no intraday price to trade against.";
   else if (u.cls === "crypto") classNote = "Crypto · trades every day including weekends, with no closing bell and no underlying earnings.";
   else if (u.cls === "bond") classNote = gt("bondetf","Bond ETF")+" · pays interest, moves inversely to interest rates, and usually falls far less than equities.";
   else if (u.cls === "etf") classNote = gt("etf","ETF")+" · a basket, so no single company can sink it. Market risk remains.";
