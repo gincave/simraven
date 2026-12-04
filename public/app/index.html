@@ -391,10 +391,11 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
     margin:0 auto;padding:8px 16px 40px;align-items:start}
   nav.tabs{position:sticky;top:70px;bottom:auto;left:auto;right:auto;flex-direction:column;background:none;
     backdrop-filter:none;border:0;padding:0;gap:4px;justify-content:flex-start;min-height:calc(100vh - 110px)}
-  .side-raven{display:block;margin-top:auto;width:100%;height:230px;pointer-events:none;
-    background:url(/images/brand/raven-sidebar.webp) center bottom/cover no-repeat;opacity:.9;
-    -webkit-mask:linear-gradient(180deg,transparent 0,#000 46%);mask:linear-gradient(180deg,transparent 0,#000 46%)}
-  @media (max-height:720px){.side-raven{display:none}}
+  .side-raven{margin-top:auto;width:100%;height:340px;pointer-events:none;
+    background:url(/images/brand/raven-sidebar.webp) center bottom/cover no-repeat;opacity:.95;
+    -webkit-mask:linear-gradient(180deg,transparent 0,#000 38%);mask:linear-gradient(180deg,transparent 0,#000 38%)}
+  body.has-line .side-raven{display:block}
+  @media (max-height:780px){.side-raven{display:none!important}}
   nav.tabs button{flex:none;max-width:none;flex-direction:row;gap:12px;padding:11px 14px;font-size:15px;
     justify-content:flex-start;font-family:var(--display);font-weight:600;letter-spacing:-.01em}
   main .wrap{max-width:none;padding:0}
@@ -1378,6 +1379,7 @@ function drawCurve(box, c, benchShort, hooks){
   const hero = box.closest(".hero");
   if (n < 2){
     if (hero) hero.classList.remove("has-data");
+    document.body.classList.remove("has-line");
     box.className = "hero-chart empty-hero";
     box.innerHTML = '<div class="empty"><b>Your line starts tomorrow</b>'+
       'The chart fills in one day at a time. Make a trade and come back.</div>';
@@ -1385,6 +1387,7 @@ function drawCurve(box, c, benchShort, hooks){
   }
   box.className = "hero-chart";
   if (hero) hero.classList.add("has-data");
+  document.body.classList.add("has-line");
   const take = Math.min(n, chartRange);
   const you = c.you.slice(n-take), bench = c.bench.slice(n-take), days = c.days.slice(n-take);
   const W = Math.max(260, Math.round(box.clientWidth) || 330), H = 190, T = 16, B = 12;
