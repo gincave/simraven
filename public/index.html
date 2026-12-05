@@ -213,7 +213,7 @@ h2.sec{font-size:clamp(26px,3.3vw,36px);font-weight:700;letter-spacing:-.025em;l
 .pl b{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
 
 /* pricing */
-.price-grid{display:grid;grid-template-columns:.82fr 1.15fr .72fr;gap:30px;align-items:center}
+.price-grid{display:grid;grid-template-columns:.85fr 1fr 1fr;gap:26px;align-items:stretch}
 @media(max-width:900px){.price-grid{grid-template-columns:1fr;gap:22px}}
 .pcard{background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:26px}
 .pcard .pt{font-family:var(--head);font-weight:600;color:var(--gold);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
@@ -423,7 +423,16 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:48px 0 52px}
       </ul>
       <a class="btn gold" href="/app" style="width:100%">Start free</a>
     </div>
-    <p class="pnote"><b style="color:var(--ink)">Standard is free.</b> A <b style="color:var(--gold)">Pro</b> plan with more instruments, markets and tools is coming for traders who want more.</p>
+    <div class="pcard" style="border-style:dashed;background:rgba(255,255,255,.012)">
+      <div class="pt" style="color:var(--ink-3);display:flex;align-items:center;gap:10px">Pro <span style="font-size:12px;font-weight:600;color:var(--ink-2);border:1px solid var(--line-2);padding:3px 9px;border-radius:999px;letter-spacing:.03em">SOON</span></div>
+      <div class="pp" style="color:var(--ink-2)">TBA</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Everything in Standard</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>More instruments and markets</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>More tools for serious traders</li>
+      </ul>
+      <div style="width:100%;text-align:center;font-family:var(--head);font-weight:600;font-size:15px;padding:13px;border-radius:11px;border:1px solid var(--line-2);color:var(--ink-3)">Coming soon</div>
+    </div>
   </div></div>
 </section>
 
