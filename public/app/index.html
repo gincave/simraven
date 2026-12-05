@@ -441,7 +441,22 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
     </div>
 
     <button class="btn" id="ob-go">Open practice account</button>
-    <p class="note">A game, not a broker. No real money, no sign-up. Everything stays in this browser.</p>
+    <p class="note">A game, not a broker. No real money, no sign-up needed. Your account lives in this browser unless you sign in.</p>
+
+    <div style="text-align:center;margin-top:16px">
+      <button type="button" id="ob-haveacct" hidden style="background:none;border:none;color:var(--ink-2);font-size:14px;font-family:var(--head);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px">Already have an account? Sign in</button>
+    </div>
+    <div id="ob-signin" class="card" hidden style="margin-top:12px">
+      <label class="f" for="ob-email">Email</label>
+      <input class="inp" id="ob-email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@email.com">
+      <button class="btn" id="ob-send" style="width:100%;margin-top:10px">Email me a sign-in code</button>
+      <div id="ob-code-wrap" hidden style="margin-top:12px">
+        <label class="f" for="ob-code">6-digit code from the email</label>
+        <input class="inp num" id="ob-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="6">
+        <button class="btn sec" id="ob-verify" style="width:100%;margin-top:10px">Verify &amp; restore my portfolio</button>
+      </div>
+      <p class="hint" id="ob-signin-msg">Enter the code from the email here, or tap its link. Either loads your saved portfolio.</p>
+    </div>
   </div>
 </section>
 
@@ -3122,6 +3137,35 @@ function openDeepLink(){
       sb.auth.signInWithOtp({ email: email, options:{ emailRedirectTo: location.origin + "/app/" } })
         .then(function(res){ msg.textContent = res.error ? res.error.message : "Check your email for the sign-in link."; });
     };
+
+    // Onboarding sign-in: restore a cloud account in a fresh box (new device,
+    // installed app, wiped session). Supports a typed code so it works in an
+    // installed PWA, where a magic link would open Safari instead of the app.
+    var oHave = document.getElementById("ob-haveacct"), oBox = document.getElementById("ob-signin"),
+        oEmail = document.getElementById("ob-email"), oSend = document.getElementById("ob-send"),
+        oCodeWrap = document.getElementById("ob-code-wrap"), oCode = document.getElementById("ob-code"),
+        oVerify = document.getElementById("ob-verify"), oMsg = document.getElementById("ob-signin-msg");
+    if (oHave){ oHave.hidden = false; oHave.onclick = function(){ oBox.hidden = !oBox.hidden; if (!oBox.hidden && oEmail) oEmail.focus(); }; }
+    if (oSend) oSend.onclick = function(){
+      var email = (oEmail.value||"").trim(); if (!email){ oMsg.textContent = "Enter your email first."; return; }
+      oSend.disabled = true; oMsg.textContent = "Sending...";
+      sb.auth.signInWithOtp({ email: email, options:{ emailRedirectTo: location.origin + "/app/" } })
+        .then(function(res){
+          oSend.disabled = false;
+          if (res.error){ oMsg.textContent = res.error.message; return; }
+          if (oCodeWrap) oCodeWrap.hidden = false;
+          oMsg.textContent = "Email sent. Enter the 6-digit code here, or tap the link if you're in Safari.";
+          if (oCode) oCode.focus();
+        });
+    };
+    if (oVerify) oVerify.onclick = function(){
+      var email = (oEmail.value||"").trim(), token = (oCode.value||"").replace(/\s/g,"");
+      if (!email || !token){ oMsg.textContent = "Enter your email and the code."; return; }
+      oVerify.disabled = true; oMsg.textContent = "Verifying...";
+      sb.auth.verifyOtp({ email: email, token: token, type: "email" })
+        .then(function(res){ oVerify.disabled = false; if (res.error) oMsg.textContent = res.error.message; /* success -> onAuthStateChange restores the portfolio */ });
+    };
+
     var out = document.getElementById("auth-out");
     if (out) out.onclick = function(){ sb.auth.signOut(); pop.hidden = true; };
 
@@ -3160,8 +3204,8 @@ function openDeepLink(){
     bar.id = 'a2hs';
     bar.style.cssText = 'display:flex;align-items:center;gap:10px;background:var(--surface-2,#17191E);border:1px solid var(--line-2,#363a42);border-radius:14px;padding:13px 14px;margin:0 0 14px';
     var txt = isIOS
-      ? 'Add SimRaven to your home screen so your portfolio stays put. Tap <b>Share</b>, then <b>Add to Home Screen</b>.'
-      : 'Install SimRaven so your portfolio stays put and it opens like an app.';
+      ? 'Add SimRaven to your home screen for one-tap access. <b>Sign in first</b> so your portfolio follows you across devices.'
+      : 'Install SimRaven for one-tap access. <b>Sign in</b> so your portfolio follows you across devices.';
     bar.innerHTML = '<div style="flex:1;font-size:13px;color:var(--ink-2,#A5A8B0);line-height:1.45">'+txt+'</div>'+
       (isAndroid ? '<button id="a2hs-go" style="flex:none;font-family:var(--head);font-weight:600;font-size:13px;background:var(--gold,#F5B942);color:#0f0c02;border:none;border-radius:9px;padding:9px 13px;cursor:pointer">Install</button>' : '')+
       '<button id="a2hs-x" aria-label="Dismiss" style="flex:none;background:none;border:none;color:var(--ink-3,#787c86);font-size:21px;line-height:1;cursor:pointer;padding:2px 4px">×</button>';
