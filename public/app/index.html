@@ -331,7 +331,7 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
 .kv.tot{font-weight:600;font-size:16px;padding-top:11px;margin-top:4px;border-top:1px solid var(--line-2);border-bottom:0}
 .choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;
   border:1.5px solid var(--line);border-radius:var(--r-s);background:var(--surface);margin-bottom:8px}
-.choice[aria-pressed="true"]{border-color:var(--brand);background:var(--accent-soft)}
+.choice[aria-pressed="true"]{border-color:var(--brand);background:linear-gradient(180deg,rgba(245,185,66,.17),rgba(245,185,66,.04));box-shadow:0 0 0 1px rgba(245,185,66,.3),0 10px 26px -12px rgba(245,185,66,.35)}
 .choice .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);flex:none;margin-top:2px;
   display:grid;place-items:center}
 .choice[aria-pressed="true"] .dot{border-color:var(--brand)}
@@ -370,11 +370,21 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
   stroke:var(--ink-3);stroke-width:2;fill:none}
 
 /* ---------- onboarding ---------- */
-.ob-hero{background:var(--hero);color:var(--hero-ink);border-radius:28px;padding:26px 22px 28px;margin-bottom:14px}
-.ob-hero h1{font-size:clamp(40px,11.5vw,68px);font-weight:750;letter-spacing:-.05em;line-height:.98;margin:26px 0 14px}
-.ob-hero h1 span{box-shadow:inset 0 -.2em 0 var(--accent);color:inherit}
-.ob-hero p{margin:0;font-size:16px;line-height:1.55;color:var(--hero-mute);max-width:46ch}
+.ob-hero{position:relative;overflow:hidden;color:var(--hero-ink);border-radius:28px;padding:26px 22px 30px;margin-bottom:14px;
+  background:#0b0d12 url(/images/brand/card-bg.webp) right center/cover no-repeat;
+  border:1px solid rgba(245,185,66,.28);
+  box-shadow:0 22px 55px -26px rgba(245,185,66,.3), inset 0 0 70px -34px rgba(245,185,66,.3)}
+.ob-hero::before{content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(100deg,#0a0c11 2%,rgba(10,12,17,.88) 38%,rgba(10,12,17,.35) 70%,rgba(10,12,17,0) 100%)}
+.ob-hero>*{position:relative;z-index:1}
+.ob-hero h1{font-size:clamp(40px,11.5vw,68px);font-weight:750;letter-spacing:-.05em;line-height:.98;margin:26px 0 0}
+.ob-hero h1 span{color:inherit}
+.ob-hero h1::after{content:"";display:block;width:62px;height:4px;border-radius:2px;background:var(--accent);
+  margin:18px 0 16px;box-shadow:0 0 16px rgba(245,185,66,.55)}
+.ob-hero p{margin:0;font-size:16px;line-height:1.55;color:#CBCED5;max-width:33ch}
 .ob-hero .logo{color:#fff}
+#ob-cash{border-color:rgba(245,185,66,.32);box-shadow:0 0 0 1px rgba(245,185,66,.06)}
+#ob-cash:focus{border-color:var(--accent)}
 /* Desktop onboarding: hero and the form side by side instead of a narrow stack */
 @media(min-width:900px){
   #v-onboard .ob-wrap{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
@@ -643,18 +653,7 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
 
   <div class="card">
     <div class="card-h"><h2>Where prices come from</h2></div>
-    <p class="hint" id="m-feednote" style="margin:0 0 14px">-</p>
-    <div class="field" style="margin-bottom:12px">
-      <label class="f" for="m-base">Backend URL</label>
-      <input class="inp" id="m-base" type="url" inputmode="url" autocomplete="off"
-             spellcheck="false" placeholder="https://your-site.pages.dev">
-      <p class="hint">Where the quote and history functions are deployed. Leave empty when the app
-        is served from the same domain as them.</p>
-    </div>
-    <div class="btnrow">
-      <button class="btn sec sm" id="m-basesave">Save and reload</button>
-      <button class="btn sec sm" id="m-baseclear">Clear</button>
-    </div>
+    <p class="hint" id="m-feednote" style="margin:0">-</p>
   </div>
 
   <div class="card">
@@ -2543,7 +2542,6 @@ function renderMore(){
     : Px.mode==="cached" ? "Last known ("+cacheAge()+")"
     : Px.mode==="crypto" ? "Live crypto only" : "Simulated";
   el("m-feednote").innerHTML = feedNote();
-  el("m-base").value = Px.base || "";
 }
 
 function render(){
@@ -2627,20 +2625,8 @@ function openFeed(){
   el("s-title").innerHTML = "Where these prices come from";
   el("s-body").innerHTML =
     "<p class=\"hint\" style=\"margin:0 0 14px;font-size:14px\">"+feedNote()+"</p>"+
-    "<div class=\"field\">"+
-      "<label class=\"f\" for=\"f-base\">Backend URL</label>"+
-      "<input class=\"inp\" id=\"f-base\" type=\"url\" inputmode=\"url\" autocomplete=\"off\" "+
-        "spellcheck=\"false\" placeholder=\"https://your-site.pages.dev\" value=\""+esc(Px.base||"")+"\">"+
-      "<p class=\"hint\">The domain running the quote and history functions. Leave empty when this page "+
-      "is served from the same domain.</p>"+
-    "</div>"+
-    "<button class=\"btn\" id=\"f-save\">Save &amp; reload</button>"+
     "<p class=\"note\">Simulated prices are internally consistent, so the app still teaches position "+
     "sizing, concentration and your own habits. They are not real quotes and must never be read as any.</p>";
-  el("f-save").onclick = function(){
-    Px.setBase(el("f-base").value);
-    location.reload();
-  };
   sheetOpen(true);
 }
 
@@ -2830,8 +2816,6 @@ document.addEventListener("keydown", function(e){
   if (e.key==="Escape"){ sheetOpen(false); el("gpop").classList.remove("on"); }
 });
 el("feed-badge").onclick = openFeed;
-el("m-basesave").onclick = function(){ Px.setBase(el("m-base").value); location.reload(); };
-el("m-baseclear").onclick = function(){ Px.setBase(""); location.reload(); };
 el("t-search").addEventListener("input", renderTrade);
 el("d-sort").onclick = function(){ sortMode = sortMode==="value" ? "pl" : "value"; renderDash(); };
 el("d-range").querySelectorAll("button").forEach(function(b){
