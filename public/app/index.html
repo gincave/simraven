@@ -375,6 +375,13 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
 .ob-hero h1 span{box-shadow:inset 0 -.2em 0 var(--accent);color:inherit}
 .ob-hero p{margin:0;font-size:16px;line-height:1.55;color:var(--hero-mute);max-width:46ch}
 .ob-hero .logo{color:#fff}
+/* Desktop onboarding: hero and the form side by side instead of a narrow stack */
+@media(min-width:900px){
+  #v-onboard .ob-wrap{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+  #v-onboard .ob-hero{margin-bottom:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:40px 36px}
+  #v-onboard .ob-hero h1{font-size:clamp(44px,4.3vw,56px)}
+  #v-onboard .ob-form{min-width:0}
+}
 
 /* ---------- wider screens ---------- */
 @media (min-width:700px){
@@ -417,18 +424,19 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
 <body>
 
 <section id="v-onboard" class="view hide">
-  <div class="wrap" style="padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px">
+  <div class="wrap ob-wrap" style="padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px">
     <div class="ob-hero">
       <div class="logo">
         <img class="rlogo" src="/images/brand/simraven-logo.webp" alt="SimRaven">
         
       </div>
-      <h1>Lose <span>fake money</span> first.</h1>
+      <h1>Lose <span>virtual money</span> first.</h1>
       <p>A practice account with real prices. Buy stocks, funds, bonds and crypto with money
         that isn't. An index portfolio runs beside yours, and a coach shows what your
         decisions are actually doing.</p>
     </div>
 
+    <div class="ob-form">
     <div class="card">
       <div class="field">
         <label class="f" for="ob-cash">Starting balance, in virtual dollars</label>
@@ -456,6 +464,7 @@ textarea.inp{resize:vertical;min-height:72px;font-size:15px;line-height:1.45}
         <button class="btn sec" id="ob-verify" style="width:100%;margin-top:10px">Verify &amp; restore my portfolio</button>
       </div>
       <p class="hint" id="ob-signin-msg">Enter the code from the email here, or tap its link. Either loads your saved portfolio.</p>
+    </div>
     </div>
   </div>
 </section>
